@@ -1,0 +1,36 @@
+<mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-subtitle>Historial de Eventos</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="timeline-container">
+          <div class="timeline">
+            <div class="timeline-item" *ngFor="let item of data; let i = index; trackBy: trackByFn">
+              <div class="timeline-dot">
+              </div>
+              <div class="timeline-content left">
+                <div class="heading-card">
+                  <div class="timeline-date">{{ formatearFecha(item.fecharegistro) }} <span class="title-user">{{ item.usuario }}</span></div>
+                  @if (isLastItem(i)) {
+                    <div class="latest-badge">
+                      <mat-chip selected="true" color="accent">Último movimiento</mat-chip>
+                    </div>
+                  }
+                </div>
+                <div class="timeline-details">
+                  <p class="title-description">{{ item.evento }}</p>
+                  <p class="description">{{ item.descripcion}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-raised-button class="hybrid-two"(click)="cerrar()">
+          Cerrar
+        </button>
+      </mat-card-actions>
+    </mat-card>

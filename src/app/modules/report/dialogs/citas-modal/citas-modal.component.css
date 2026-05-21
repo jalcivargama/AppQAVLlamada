@@ -1,0 +1,96 @@
+:host {
+  display: block;
+}
+/* app.component.css */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.buttons-bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content:flex-end;
+  gap: 0 10px;
+  padding: 10px 0 10px 0;
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+.mat-mdc-form-field-icon-suffix>.mat-icon{
+  padding: 0 !important;
+}
+
+p{
+  margin: 0 !important;
+}
+
+.item-row-parent {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+.item-row {
+  display: flex;
+  align-items: center;
+}
+
+
+.form-parent {
+  margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    gap: 0 8px;
+}
+
+.div-form-1 {
+    grid-column: span 2 / span 2;
+}
+
+.div-form-2 {
+    grid-column: span 2 / span 2;
+    grid-row-start: 2;
+}
+
+.div-form-3 {
+    grid-row-start: 3;
+}
+
+.div-form-4 {
+    grid-row-start: 3;
+}
+
+
+.div-form-6 {
+    grid-row-start: 4;
+}
+
+.div-form-7 {
+    grid-column: span 2 / span 2;
+}
+
+.div-form-8 {
+    grid-row-start: 6;
+}
+
+.div-form-9 {
+    grid-row-start: 6;
+}
+
+
+.div-form-11 {
+    grid-row-start: 7;
+}
+mat-form-field{
+  width: 100%;
+}

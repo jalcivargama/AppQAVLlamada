@@ -1,0 +1,83 @@
+:host {
+  display: block;
+}
+.config-card {
+  background: linear-gradient(45deg,  rgb(241, 238, 238), rgb(199, 208, 208));
+  border-radius: 12px;
+  max-width: 200px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.section-top{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+}
+
+img{
+  width: 35px;
+  height: 35px;
+}
+
+.custom-chip {
+  font-weight: 300;
+  font-size: 10px;
+
+  --mdc-chip-elevated-container-color: rgba(104, 20, 82, 0.481);
+  --mdc-chip-outline-color: #8a3a3a !important;
+  --mdc-chip-label-text-color: var(--color-sextary);
+  --mdc-chip-container-height: 24px;
+  --mdc-chip-label-text-size: 0.850rem;
+}
+
+.limit-two-lines {
+  font-size: 14px;
+  line-height: 1.2em;
+  max-height: 2.4em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+
+.skeleton {
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  animation: shimmer 7s infinite;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 37%, #e0e0e0 63%);
+  background-size: 400% 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton-img {
+  width: 35px;
+  height: 35px;
+}
+
+.skeleton-chip {
+  width: 60px;
+  height: 18px;
+  margin-left: 16px;
+}
+
+.skeleton-text {
+  width: 100%;
+  height: 17px;
+  margin: 10px 0;
+}
+
+.skeleton-text.short {
+  width: 70%;
+}

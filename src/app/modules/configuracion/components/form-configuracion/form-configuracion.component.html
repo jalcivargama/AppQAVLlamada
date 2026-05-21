@@ -1,0 +1,343 @@
+<mat-tab-group class="tabs-config">
+  <mat-tab label="Reglas de cuestionario">
+    <mat-card appearance="outlined">
+      <mat-card-header style="margin-bottom: 8px;">
+        <mat-card-subtitle>Configuración de herramientas</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="configForm">
+          <!-- Primera fila: 3 columnas -->
+          <section class="row">
+            <!-- Columna 1: Origen -->
+            <mat-form-field class="form-field" appearance="fill">
+              <mat-label>Origen</mat-label>
+              <mat-select multiple formControlName="origen">
+                @for (origen of origenes; track $index) {
+                <mat-option [value]="origen.id">{{ origen.descripcion }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <!-- Columna 2: Estatus póliza -->
+            <mat-form-field class="form-field" appearance="fill" style="flex: 0.75 1 0;">
+              <mat-label>Estatus póliza</mat-label>
+              <mat-select multiple formControlName="status">
+                @for (estatu of estatus; track $index) {
+                <mat-option [value]="estatu.id">{{ estatu.descripcion }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <!-- Columna 3: Beneficios -->
+            <mat-form-field class="form-field" appearance="fill" style="flex: 0.75 1 0;">
+              <mat-label>Beneficios</mat-label>
+              <mat-select multiple formControlName="beneficio">
+                @for (beneficio of beneficios; track $index) {
+                <mat-option [value]="beneficio.id">{{ beneficio.descripcion }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <!-- Columna 3: Conexión SISE -->
+            <!-- <mat-form-field class="form-field" appearance="fill" style="flex: 0.75 1 0;">
+                <mat-label>Conexión SISE</mat-label>
+                <mat-select formControlName="conexiones">
+                  @for (conexion of conexiones; track $index) {
+                    <mat-option [value]="conexion.id">{{ conexion.descripcion }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field> -->
+          </section>
+          <!-- Segunda fila: también 3 columnas -->
+          <section class="row">
+            <!-- Columna 1: Seleccione peso -->
+            <div class="form-field column">
+              <span>Seleccione peso:</span>
+              <div class="checkbox-group">
+                <mat-checkbox formControlName="pesado">Pesado</mat-checkbox>
+                <mat-checkbox formControlName="ligero">Ligero</mat-checkbox>
+              </div>
+            </div>
+            <!-- Columna 2: Tiempo máximo en monitor -->
+            <div class="form-field column" style="flex: 0.75 1 0;">
+              <span>Tiempo máximo en monitor cuestionario:</span>
+              <mat-form-field appearance="fill" class="input-time">
+                <mat-label>Minutos</mat-label>
+                <input matInput formControlName="tiempoMaximoCues">
+              </mat-form-field>
+            </div>
+            <!-- Columna 3: Espacio vacío -->
+            <div class="form-field column" style="flex: 0.75 1 0;">
+              <span>Tiempo máximo en monitor llamada:</span>
+              <mat-form-field appearance="fill" class="input-time">
+                <mat-label>Minutos</mat-label>
+                <input matInput formControlName="tiempoMaximoLlama">
+              </mat-form-field>
+            </div>
+            <div class="form-field column" style="flex: 0.75 1 0;">
+              <span>Tiempo máximo cuestionario con usuario:</span>
+              <mat-form-field appearance="fill" class="input-time">
+                <mat-label>Minutos</mat-label>
+                <input matInput formControlName="tiempoMaximoCuesUser">
+              </mat-form-field>
+            </div>
+          </section>
+        </form>
+        <section class="table-container">
+          <table mat-table [dataSource]="dataSource">
+            <ng-container matColumnDef="clave">
+              <th mat-header-cell *matHeaderCellDef sticky>Clave</th>
+              <td mat-cell *matCellDef="let row">{{ row.idMunicipio }}</td>
+            </ng-container>
+            <ng-container matColumnDef="entidad">
+              <th mat-header-cell *matHeaderCellDef sticky>Entidad</th>
+              <td mat-cell *matCellDef="let row">{{ row.municipio | titlecase}}</td>
+            </ng-container>
+            <ng-container matColumnDef="aplica">
+              <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Aplica</th>
+              <td mat-cell *matCellDef="let row" style="text-align: center;">
+                <mat-checkbox [checked]="row.cuestionario === '1'" (change)="onCheckboxChange($event.checked, row)">
+                </mat-checkbox>
+              </td>
+            </ng-container>
+            <tr class="mat-header-row" mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"></tr>
+          </table>
+        </section>
+        <section class="buttons-bottom">
+          <button mat-raised-button class="hybrid-two" (click)="guardarTodo()">
+            <mat-icon>check_circle</mat-icon>
+            Aplicar
+          </button>
+        </section>
+      </mat-card-content>
+
+    </mat-card>
+  </mat-tab>
+  <mat-tab label="Configuración de sistema">
+    <mat-card appearance="outlined">
+      <mat-card-header style="margin-bottom: 8px;">
+        <mat-card-subtitle>Configuración de herramientas</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="configSist">
+          <mat-form-field class="form-field" appearance="fill" style="flex: 0.75 1 0;">
+            <mat-label>Conexión SISE</mat-label>
+            <mat-select formControlName="conexiones">
+              @for (conexion of conexiones; track $index) {
+              <mat-option [value]="conexion.id">{{ conexion.descripcion }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </form>
+        <section class="buttons-bottom">
+          <button mat-raised-button class="hybrid-two" (click)="guardarTodo()">
+            <mat-icon>check_circle</mat-icon>
+            Aplicar
+          </button>
+        </section>
+      </mat-card-content>
+    </mat-card>
+  </mat-tab>
+  <mat-tab label="Configuracion tiempo semáforo">
+    <!-- <app-semaforo-cobranza (semaforoRespuestaEmitter)="handleSemaforoRespuesta($event)" (semaforoRevisionEmitter)="handleSemaforoRevision($event)"></app-semaforo-cobranza> -->
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <form [formGroup]="semaforoForm">
+
+          <div class="config-sections">
+
+            <div class="config-section revision-section">
+              <div class="section-header">
+                <mat-card-subtitle>Tiempo Revisión</mat-card-subtitle>
+              </div>
+
+              <div class="inputs-grid">
+                <div class="input-card verde">
+                  <div class="input-header">
+                    <div class="indicator verde">
+                      <div class="indicator-circle">
+                        <mat-icon>check_circle</mat-icon>
+                      </div>
+                    </div>
+                    <span class="input-label">Verde</span>
+                  </div>
+                  <mat-form-field appearance="fill" class="modern-field">
+                    <mat-label>Minutos</mat-label>
+                    <input matInput type="number" formControlName="tiempoRevisionVerde" min="1" placeholder="0">
+                    <span matSuffix>min</span>
+                  </mat-form-field>
+                </div>
+
+                <div class="input-card amarillo">
+                  <div class="input-header">
+                    <div class="indicator amarillo">
+                      <div class="indicator-circle">
+                        <mat-icon>warning</mat-icon>
+                      </div>
+                    </div>
+                    <span class="input-label">Amarillo</span>
+                  </div>
+                  <mat-form-field appearance="fill" class="modern-field">
+                    <mat-label>Minutos</mat-label>
+                    <input matInput type="number" formControlName="tiempoRevisionAmarillo" min="1" placeholder="0">
+                    <span matSuffix>min</span>
+                  </mat-form-field>
+                </div>
+
+                <div class="input-card rojo">
+                  <div class="input-header">
+                    <div class="indicator rojo">
+                      <div class="indicator-circle">
+                        <mat-icon>error</mat-icon>
+                      </div>
+                    </div>
+                    <span class="input-label">Rojo</span>
+                  </div>
+                  <mat-form-field appearance="fill" class="modern-field">
+                    <mat-label>Minutos</mat-label>
+                    <input matInput type="number" formControlName="tiempoRevisionRojo" min="1" placeholder="0">
+                    <span matSuffix>min</span>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="config-section respuesta-section">
+              <div class="section-header">
+                <mat-card-subtitle>Tiempo Respuesta</mat-card-subtitle>
+              </div>
+
+              <div class="inputs-grid">
+                <div class="input-card verde">
+                  <div class="input-header">
+                    <div class="indicator verde">
+                      <div class="indicator-circle">
+                        <mat-icon>check_circle</mat-icon>
+                      </div>
+                    </div>
+                    <span class="input-label">Verde</span>
+                  </div>
+                  <mat-form-field appearance="fill" class="modern-field">
+                    <mat-label>Minutos</mat-label>
+                    <input matInput type="number" formControlName="tiempoRespuestaVerde" min="1" placeholder="0">
+                    <span matSuffix>min</span>
+                  </mat-form-field>
+                </div>
+
+                <div class="input-card amarillo">
+                  <div class="input-header">
+                    <div class="indicator amarillo">
+                      <div class="indicator-circle">
+                        <mat-icon>warning</mat-icon>
+                      </div>
+                    </div>
+                    <span class="input-label">Amarillo</span>
+                  </div>
+                  <mat-form-field appearance="fill" class="modern-field">
+                    <mat-label>Minutos</mat-label>
+                    <input matInput type="number" formControlName="tiempoRespuestaAmarillo" min="1" placeholder="0">
+                    <span matSuffix>min</span>
+                  </mat-form-field>
+                </div>
+
+                <div class="input-card rojo">
+                  <div class="input-header">
+                    <div class="indicator rojo">
+                      <div class="indicator-circle">
+                        <mat-icon>error</mat-icon>
+                      </div>
+                    </div>
+                    <span class="input-label">Rojo</span>
+                  </div>
+                  <mat-form-field appearance="fill" class="modern-field">
+                    <mat-label>Minutos</mat-label>
+                    <input matInput type="number" formControlName="tiempoRespuestaRojo" min="1" placeholder="0">
+                    <span matSuffix>min</span>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+        <section class="buttons-bottom">
+          <button mat-raised-button class="hybrid-two" (click)="guardarTodo()">
+            <mat-icon>check_circle</mat-icon>
+            Aplicar
+          </button>
+        </section>
+      </mat-card-content>
+    </mat-card>
+  </mat-tab>
+  <mat-tab label="Configuracion municipio uber">
+    <mat-card appearance="outlined">
+      <mat-card-header style="margin-bottom: 8px;">
+        <mat-card-subtitle>Disponibilidad Uber</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <section class="row" style="margin-top: 8px">
+
+            <mat-form-field appearance="fill" class="form-field">
+              <mat-label>Estado</mat-label>
+              <input type="text" matInput [formControl]="estadoSeleccionadoControl" [matAutocomplete]="auto">
+              <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayEstado" (optionSelected)="onEstadoSelected($event)">
+                @for (item of filteredEstadosUber | async; track $index) {
+                  <mat-option [value]="item">
+                    {{ item.estado }}
+                  </mat-option>
+                }
+              </mat-autocomplete>
+            </mat-form-field>
+
+
+            <mat-form-field appearance="fill" class="form-field" style="flex: 0.75 1 0; ">
+              <mat-label>Filtrar municipios</mat-label>
+              <input matInput (keyup)="applyFilter($event)" placeholder="Buscar...">
+            </mat-form-field>
+
+            <div class="form-field" style="flex: 0.75 1 0; display: flex; align-items: center; justify-content: flex-end;">
+              <div class="row" style="align-items: center;justify-content: flex-end;">
+                <span>Seleccionar todo:</span>
+                <mat-checkbox [(ngModel)]="allSelected" (change)="selectAll()"></mat-checkbox>
+              </div>
+            </div>
+
+        </section>
+        <section class="table-container-municipio">
+          <table mat-table [dataSource]="municipiosUber">
+            <!-- Columna ID -->
+            <ng-container matColumnDef="idMunicipio">
+              <th mat-header-cell *matHeaderCellDef class="header-cell">ID</th>
+              <td mat-cell *matCellDef="let element">{{ element.idMunicipio }}</td>
+            </ng-container>
+
+            <!-- Columna Municipio -->
+            <ng-container matColumnDef="municipio">
+              <th mat-header-cell *matHeaderCellDef class="header-cell">Municipio</th>
+              <td mat-cell *matCellDef="let element">{{ element.municipio }}</td>
+            </ng-container>
+
+            <!-- Columna Cobertura Uber -->
+            <ng-container matColumnDef="coberturaUber">
+              <th mat-header-cell *matHeaderCellDef class="mat-header-cell">Cobertura Uber</th>
+              <td mat-cell *matCellDef="let element" style="text-align: center;">
+                <mat-checkbox [checked]="element.coberturaUber === '1'" color="primary" (change)="onCheckboxChangeMunicipio($event.checked, element)">
+                </mat-checkbox>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumnsUber"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumnsUber;" class="table-row"></tr>
+            <tr *matNoDataRow>
+              <td class="mat-cell" colspan="4">No hay datos disponibles!</td>
+            </tr>
+          </table>
+        </section>
+        <section class="buttons-bottom">
+          <button mat-raised-button class="hybrid-two" (click)="guardarEstados()">
+            <mat-icon>check_circle</mat-icon>
+            Aplicar
+          </button>
+        </section>
+      </mat-card-content>
+    </mat-card>
+  </mat-tab>
+</mat-tab-group>

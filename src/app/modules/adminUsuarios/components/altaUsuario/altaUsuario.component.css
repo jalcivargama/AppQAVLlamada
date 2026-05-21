@@ -1,0 +1,52 @@
+:host {
+  display: flex;
+  width: 100%; /* Ocupa todo el ancho disponible */
+}
+
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Se adapta al ancho */
+  width: 100%; /* Ocupa todo el ancho de la pantalla */
+  max-width: 100vw;
+  padding: 10px 3px 0 3px ; /* Espaciado general */
+  align-items: start; /* Asegura que los elementos no se centren verticalmente */
+  gap: 0 10px ; /* Espaciado entre elementos */
+}
+
+/* Asegura que los mat-form-field ocupen el ancho disponible */
+mat-form-field {
+  width: 100%;
+  cursor: pointer;
+}
+
+
+
+/* Hace que 'Nombre de usuario' ocupe dos columnas */
+.full-width {
+  grid-column: span 2;
+}
+
+/* Asegura que el slide-toggle (Estatus) esté alineado */
+mat-slide-toggle {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+
+}
+
+.button-row {
+  display: flex;
+  flex-direction: row;
+  justify-content:flex-end;
+  padding: 0 0 10px  0;
+  gap:10px;
+  grid-column: span 3; /* Ocupa las 3 columnas */
+}
+
+mat-radio-group{
+  display: flex;
+  flex-direction: row;
+  gap: 0 10px;
+  justify-content: stretch;
+}

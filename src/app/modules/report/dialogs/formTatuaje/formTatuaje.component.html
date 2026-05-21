@@ -1,0 +1,105 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    @if(data?.[0]?.idDatadicCuenta !== 'CFE' && data?.[0]?.idDatadicCuenta !== 'PEMEX' && data?.[0]?.idDatadicCuenta !== 'DIDI'){
+      <mat-card-subtitle style="padding: 8px 1rem;">Tatuaje</mat-card-subtitle>
+    }@else {
+      <mat-card-subtitle style="padding: 8px 1rem;">{{ data?.[0]?.mensaje }}</mat-card-subtitle>
+    }
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="tatuajeForm" EnterNavigationDirective>
+      <!-- CFE -->
+      <ng-container *ngIf="data?.[0]?.idDatadicCuenta === 'CFE'">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Organismo</mat-label>
+          <mat-select formControlName="organismo" required>
+            <mat-option *ngFor="let organismo of organismoCFE" [value]="organismo.idOrganismoCfe">
+              {{ organismo.organismo }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Número Económico</mat-label>
+          <input matInput formControlName="numeroEconomico" required>
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Número de empleado</mat-label>
+          <input matInput formControlName="numeroEmpleado" required>
+        </mat-form-field>
+      </ng-container>
+
+      <!-- PEMEX -->
+      <ng-container *ngIf="data?.[0]?.idDatadicCuenta === 'PEMEX'">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Número Económico</mat-label>
+          <input matInput formControlName="numeroEconomico" required>
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Número de empleado</mat-label>
+          <input matInput formControlName="numeroEmpleado" required>
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Tipo de unidad</mat-label>
+          <mat-select formControlName="tipoUnidad" required>
+            <mat-option *ngFor="let tipo of tipoUnidadPemex" [value]="tipo.idTipoUnidadPemex">
+              {{ tipo.tipoUnidadPemex }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Clase de vehículo</mat-label>
+          <mat-select formControlName="claseVehiculo" required>
+            <mat-option *ngFor="let clase of clasePEMEX" [value]="clase.idClasePemex">
+              {{ clase.clasePemex }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Organismo</mat-label>
+          <mat-select formControlName="organismo" required>
+            <mat-option *ngFor="let organismo of organismoPEMEX" [value]="organismo.idOrganismoPemex">
+              {{ organismo.organismoPemex }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Número de organismo</mat-label>
+          <input matInput formControlName="numeroOrganismo" required>
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Ficha</mat-label>
+          <input matInput formControlName="ficha" required>
+        </mat-form-field>
+      </ng-container>
+
+      <ng-container *ngIf="data?.[0]?.idDatadicCuenta === 'DIDI'">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>ID Ticket</mat-label>
+          <input matInput formControlName="idTicket" required>
+        </mat-form-field>
+      </ng-container>
+
+      <!-- OTRO (preparado para un tercer caso) -->
+      <ng-container *ngIf="data?.[0]?.idDatadicCuenta !== 'CFE' && data?.[0]?.idDatadicCuenta !== 'PEMEX' && data?.[0]?.idDatadicCuenta !== 'DIDI'">
+        <div class="custom-content" >
+          <mat-chip class="custom-tatuaje" [style.backgroundColor]="data?.[0]?.color">{{data?.[0]?.mensaje}}</mat-chip>
+        </div>
+      </ng-container>
+    </form>
+  </mat-card-content>
+
+  <mat-card-actions align="end" class="buttons-bottom">
+    @if(data?.[0]?.idDatadicCuenta !== 'CFE' && data?.[0]?.idDatadicCuenta !== 'PEMEX' && data?.[0]?.idDatadicCuenta !== 'DIDI'){
+      <button mat-raised-button class="hybrid-two" [matDialogClose]="true">
+      <mat-icon>clear</mat-icon>
+      Cerrar
+    </button>
+    }@else{
+      <button mat-raised-button class="hybrid-two" [disabled]="!tatuajeForm.valid" (click)="onGuardar()">
+        <mat-icon>check_circle</mat-icon>
+        Guardar
+      </button>
+    }
+  </mat-card-actions>
+</mat-card>
+

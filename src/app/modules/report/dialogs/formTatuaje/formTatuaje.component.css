@@ -1,0 +1,61 @@
+
+:host {
+  display: block;
+}
+
+mat-card {
+  max-width: 600px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-radius: 12px;
+}
+
+mat-card-header {
+  background: #f5f7fa;
+  border-radius: 12px 12px 0 0;
+}
+
+
+mat-card-content {
+  padding: 1.5rem 1.5rem 0 1.5rem !important;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.custom-content {
+      display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.buttons-bottom {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+mat-chip.custom-tatuaje{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-sextary) !important;
+  font-size: 12px;
+  width: fit-content;
+  padding: 0px 3px;
+  border-radius: 28px;
+  --mdc-chip-container-height: 25px;
+  --mdc-chip-container-shape-radius: 28px;
+  --mdc-chip-label-text-color: #ffffff !important;
+}

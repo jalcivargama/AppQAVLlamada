@@ -1,0 +1,15 @@
+@use '@angular/material' as mat;
+
+// Carga las funciones de Angular Material para la creación de temas
+@include mat.core();
+
+// Definir colores personalizados
+$primary: mat-palette(mat-indigo);
+$accent: mat-palette(mat-pink, A200, A100, A400);
+$warn: mat-palette(mat-red);
+
+// Crear un tema
+$custom-theme: mat-light-theme(($primary, $accent, $warn));
+
+// Incluir el tema en los estilos
+// @include mat.all-component-themes($custom-theme);

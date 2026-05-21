@@ -1,0 +1,63 @@
+<mat-sidenav-container>
+  <mat-sidenav #snav mode="side">
+    <p style="margin-top: 4px; padding-left: 24px; font-weight: bold;">Menú</p>
+    <mat-divider style="margin-left: 8px; margin-right: 8px; padding-bottom: 12px;"></mat-divider>
+    <mat-nav-list>
+      @for (pantalla of pantallasMenu; track $index) {
+      <mat-list-item [routerLink]="['/' + pantalla.ruta]">
+        <!-- Ícono dinámico -->
+        <mat-icon matListItemIcon>{{ pantalla.icon }}</mat-icon>
+
+        <!-- Texto dinámico -->
+        <p matListItemLine>
+          <span>{{ pantalla.nombre }}</span>
+        </p>
+      </mat-list-item>
+      }
+      <!-- <mat-list-item [routerLink]="['/report']">
+          <mat-icon matListItemIcon>phone_callback</mat-icon>
+          <p matListItemLine>
+            <span >Toma de llamada</span>
+          </p>
+        </mat-list-item>
+
+        <mat-list-item routerLink="/cobranza">
+          <mat-icon matListItemIcon>attach_money</mat-icon>
+          <p matListItemLine>
+            <span >Monitor cobranza</span>
+          </p>
+        </mat-list-item>
+
+        <mat-list-item>
+          <mat-icon matListItemIcon>person</mat-icon>
+          <p matListItemLine>
+            <span routerLink="/usuarios">Administración usuarios</span>
+          </p>
+        </mat-list-item>
+        <mat-list-item routerLink="/configuracion">
+          <mat-icon matListItemIcon>settings</mat-icon>
+          <p matListItemLine>
+            <span >Configuración de herramientas</span>
+          </p>
+        </mat-list-item>
+      <mat-list-item routerLink="/pendientes">
+        <mat-icon matListItemIcon>move_to_inbox</mat-icon>
+        <p matListItemLine>
+          <span >Monitor pendientes</span>
+        </p>
+      </mat-list-item> -->
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <app-toolbar></app-toolbar>
+    <main>
+      <div class="grid-container">
+        <div class="main-content">
+          <app-form-configuracion class="component1"></app-form-configuracion>
+        </div>
+      </div>
+
+    </main>
+    <app-footer [data]="{}"></app-footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>

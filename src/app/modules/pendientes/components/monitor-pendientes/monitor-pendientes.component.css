@@ -1,0 +1,85 @@
+:host {
+  display: flex;
+  width: 100%;
+}
+mat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.mat-mdc-form-field-icon-suffix>.mat-icon{
+  padding: 0px !important;
+}
+
+/* Asegura que todo esté alineado correctamente */
+.search-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px; /* Añade un margen debajo para separar el campo de texto y el botón */
+}
+
+.search-field {
+  flex: 1; /* Hace que el campo de búsqueda ocupe el máximo espacio disponible */
+  margin-right: 12px; /* Da espacio entre el campo de texto y el botón */
+}
+
+
+.tabs {
+  margin-top: 24px; /* Da espacio entre los elementos previos y las pestañas */
+}
+
+
+.center-items{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%; /* Hace que el círculo sea redondo */
+  margin-left: 8px; /* Da un poco de espacio entre el texto y el indicador */
+}
+
+.status-indicator.active {
+  background-color: #4caf50; /* Verde para estado activo */
+}
+
+.status-indicator.inactive {
+  background-color: #f44336; /* Rojo para estado inactivo */
+}
+
+.status-indicator.pending {
+  background-color: #ff9800; /* Naranja para estado pendiente */
+}
+
+.form-space {
+  width: 100%; /* Ocupa todo el ancho disponible */
+  margin: 10px 0; /* Permite el desplazamiento vertical si el contenido es más grande que el contenedor */
+}
+
+
+.example-tab-icon{
+  padding: 10px !important;
+}
+
+.inactivo {
+  color: red;
+  padding:0px 3px 18px 0px !important;
+}
+
+.sin-reporte{
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #333;
+  padding-top: 10px;
+}

@@ -1,0 +1,85 @@
+<h2 mat-dialog-title class="titulo-dialogo">Editar cuestionario</h2>
+
+<mat-dialog-content class="contenido-dialogo">
+  @if (preguntaLista()) {
+  <mat-tab-group headerPosition="below" [selectedIndex]="selectedTabIndex" (keydown)="onKeyDown($event)"
+    (selectedIndexChange)="onTabChange($event)">
+    @for (pregunta of visiblePreguntas; track $index) {
+    <mat-tab [label]="pregunta.alias">
+      <form [formGroup]="formCuestionario" class="formulario-pregunta">
+        <p class="texto-pregunta">{{ pregunta.idPregunta}}. {{ pregunta.textoPregunta }}</p>
+
+        @switch(pregunta.tipoPregunta) {
+        @case('A') {
+        <mat-form-field class="campo-respuesta full-width">
+          <mat-label>Escribe una respuesta</mat-label>
+          <input #optionField matInput (keydown.enter)="actualizarVisibilidad(pregunta.idPregunta.toString())"
+            [formControlName]="pregunta.idPregunta" autocomplete="off" [id]="pregunta.idPregunta + '-option-0'" />
+        </mat-form-field>
+        }
+        @case('M') {
+        <div class="campo-respuesta-option full-width">
+          <label class="mat-label">Selecciona una o varias opciones:</label>
+          <div class="opciones-checkbox" [ngStyle]="{ display: 'grid','grid-template-columns':pregunta.catRespuestas.length > 4 ? 'repeat(2, 1fr)' : '1fr'}">
+            @for (option of pregunta.catRespuestas; track option.id; let i = $index) {
+                <mat-checkbox #checkboxOptions [checked]="formCuestionario.get(pregunta.idPregunta.toString())?.value?.includes(option.id)"
+                CheckboxNavigation
+                    (change)="onCheckboxChange(pregunta.idPregunta.toString(), option, $event.checked)"
+                    (keydown.enter)="actualizarVisibilidad(pregunta.idPregunta.toString())" [id]="pregunta.idPregunta.toString() + '-option-' + option.id">
+                    {{ option.descripcion }}
+                </mat-checkbox>
+
+            }
+            @if (isOpcionOtroSeleccionada(pregunta.idPregunta.toString())) {
+            <mat-form-field class="campo-respuesta full-width">
+              <mat-label>Especifica</mat-label>
+              <input matInput autocomplete="off" [formControlName]="pregunta.idPregunta.toString() + '_otro'" (keydown.enter)="actualizarVisibilidad(pregunta.idPregunta)"
+                [id]="pregunta.idPregunta + '-otro'" />
+            </mat-form-field>
+            }
+          </div>
+        </div>
+        }
+        @case('C') {
+        <div class="campo-respuesta-option full-width">
+          <label class="mat-label">Selecciona solo una opción:</label>
+          <mat-radio-group [formControlName]="pregunta.idPregunta" (keydown.enter)="actualizarVisibilidad(pregunta.idPregunta)"
+            class="opciones-radio" [ngStyle]="{ display: 'grid','grid-template-columns':pregunta.catRespuestas.length > 4 ? 'repeat(2, 1fr)' : '1fr'}">
+            @for (option of pregunta.catRespuestas; track option.id; let i = $index) {
+            <mat-radio-button #radiosOptions cdkFocusInitial [value]="option.id" [id]="pregunta.idPregunta + '-option-' + option.id">
+              {{ option.descripcion }}
+            </mat-radio-button>
+            }
+          </mat-radio-group>
+          @if (isOpcionOtroSeleccionada(pregunta.idPregunta.toString())) {
+          <mat-form-field class="campo-respuesta full-width">
+            <mat-label>Especifica</mat-label>
+            <input matInput autocomplete="off" [formControlName]="pregunta.idPregunta + '_otro'" (keydown.enter)="actualizarVisibilidad(pregunta.idPregunta.toString())"
+              [id]="pregunta.idPregunta + '-otro'" />
+          </mat-form-field>
+          }
+        </div>
+        }
+        }
+      </form>
+    </mat-tab>
+    }
+  </mat-tab-group>
+  } @else {
+  <div class="spinner">
+    <mat-spinner diameter="35"></mat-spinner>
+    <p>Cargando preguntas...</p>
+  </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="acciones-dialogo">
+  <button mat-raised-button [mat-dialog-close]="-1" class="hybrid-two">
+    <mat-icon>cancel</mat-icon>
+    Cancelar
+  </button>
+  <button mat-raised-button class="hybrid-two" (click)="guardarCuestionario()" #buttonTerminar [disabled]="!(ultimaPregunta && !accionInvalidaMax)">
+    <mat-icon>check_circle</mat-icon>
+    Terminar cuestionario
+  </button>
+</mat-dialog-actions>

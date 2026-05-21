@@ -1,0 +1,60 @@
+.spacer {
+    flex: 1 1 auto;
+}
+
+label {
+    font-size: 12px;
+}
+
+mat-icon {
+    font-size: 22px;
+}
+
+.date-time-c {
+    margin-right: 16px;
+    height: auto;
+
+    span {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--color-tertiary);
+    }
+}
+
+.date-time {
+    margin-right: 16px;
+    font-weight: 500;
+    color: var(--color-secondary);
+}
+
+.avatar-initials {
+    background-color: var(--color-primary);
+    color: var(--color-sextary) !important;
+    border-radius: 50% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px !important;
+    height: 23px !important;
+    font-size: 10px !important;
+    font-weight: 500;
+}
+
+.role {
+    color: var(--color-secondary);
+    font-weight: 500;
+}
+
+.b-top {
+    margin-left: 8px;
+    animation: pulse-animation 1.5s infinite !important;
+}
+
+@keyframes pulse-animation {
+  0% {
+    box-shadow: 0 0 0 0px rgba(147, 32, 127, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(147, 32, 127, 0);
+  }
+}

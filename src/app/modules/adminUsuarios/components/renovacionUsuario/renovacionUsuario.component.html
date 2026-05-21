@@ -1,0 +1,132 @@
+
+<section class="usuario-container">
+    @if(tengoID === true){
+
+
+      <h6>Permisos por pantalla</h6>
+  <div class="row-section-cards">
+    @for (configuracion of usuario().perfilesPantallaTll; track $index) {
+      <!-- <pre>{{configuracion|json}}</pre> -->
+      <app-configuracion-card [configuracion]="configuracion"></app-configuracion-card>
+    }
+    @if (!actualizarBandera) {
+
+    <div>
+      <!-- <div class="row-section"> -->
+        <div>
+          <p class="usuario-nombre">
+            <mat-icon>person</mat-icon>
+            {{ usuario().nombreUsuario + ' ' + usuario().apellidoPaterno + ' ' + usuario().apellidoMaterno | titlecase }}
+          </p>
+        </div>
+
+        <div>
+          <p class="usuario-info">
+            <mat-icon [ngClass]="{'activo': usuario().estatus === '1', 'inactivo': usuario().estatus !== '1'}">
+              {{ usuario().estatus === '1' ? 'check_circle' : 'cancel' }}
+            </mat-icon>
+            <span class="subtitulo">Estatus:</span>
+            {{ usuario().estatus === '1' ? 'Activo' : 'Inactivo' }}
+          </p>
+        </div>
+      <!-- </div> -->
+
+      <div>
+        <p class="usuario-info">
+          <mat-icon>business</mat-icon> <span class="subtitulo">Oficina:</span> {{ usuario().oficina }} - {{usuario().nombreoficina | titlecase}}
+        </p>
+        <p class="usuario-info">
+          <mat-icon>phone</mat-icon>  <span class="subtitulo">Extensión:</span> {{ usuario().extension }}
+        </p>
+        <p class="usuario-info">
+          <mat-icon>badge</mat-icon> <span class="subtitulo">Perfil:</span>
+          {{ perfilUsuario | titlecase }}
+        </p>
+      </div>
+
+
+  </div>
+}@else {
+
+  <form [formGroup]="usuarioForm" autocomplete="off">
+
+      <div class="input-space">
+        <mat-form-field appearance="fill">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="nombre" (keypress)="validateLetters($event)">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Apellido Paterno</mat-label>
+          <input matInput formControlName="apellidoPaterno" (keypress)="validateLetters($event)">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Apellido Materno</mat-label>
+          <input matInput formControlName="apellidoMaterno" (keypress)="validateLetters($event)">
+        </mat-form-field>
+
+        <mat-form-field  appearance="fill">
+          <mat-label>Estatus del usuario</mat-label>
+          <mat-select formControlName="estatus">
+            <mat-option [value]="'1'">Activo</mat-option>
+            <mat-option [value]="'0'">Inactivo</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Perfil</mat-label>
+          <mat-select formControlName="idPerfil">
+            <mat-option *ngFor="let perfil of perfiles()" [value]="perfil.idPerfil">{{perfil.nombre}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Extensión</mat-label>
+          <input matInput formControlName="extension" (keypress)="validateNumber($event)">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+        <mat-label>Oficinas</mat-label>
+        <input #field type="text" matInput [formControl]="idControl" [matAutocomplete]="auto" (keypress)="validateSpecialsCharacters($event)">
+        <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onOptionSelected($event)" [displayWith]="displayFn">
+          <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+            {{ option.idOficina }} | {{ option.oficina | titlecase }}
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+
+    </div>
+
+  </form>
+}
+  </div>
+
+
+  <!-- Botones -->
+  <div class="button-row">
+    <button mat-raised-button class="hybrid-two" (click)="irTabla()">
+      <mat-icon>arrow_back_ios_new</mat-icon> Regresar
+    </button>
+    @if(actualizarBandera){
+      <button mat-raised-button class="hybrid-two" (click)="cancelar()">
+        <mat-icon>cancel</mat-icon> Cancelar
+      </button>
+
+      <button mat-raised-button class="hybrid-two" (click)="guardar()" [disabled]="usuarioForm.invalid">
+        <mat-icon>check_circle</mat-icon>Guardar Cambios</button>
+      }@else {
+        <button mat-raised-button class="hybrid-two" (click)="actualizar()" [disabled]="!puedeModificar">
+          <mat-icon>update</mat-icon> Actualizar
+      </button>
+    }
+  </div>
+}@else {
+  <div class="usuario-sin-id">
+    <p> <mat-icon class="inactivo">
+      cancel
+    </mat-icon>
+    Usuario no seleccionado</p>
+  </div>
+}
+</section>

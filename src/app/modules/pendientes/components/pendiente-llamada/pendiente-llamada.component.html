@@ -1,0 +1,97 @@
+@if(isLoading) {
+<div class="loading-spinner">
+    <mat-spinner></mat-spinner>
+</div>
+}@else {
+
+<section class="table-container">
+    <table mat-table [dataSource]="infoLlamadas()">
+        <ng-container matColumnDef="telefono">
+            <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Telefono</th>
+            <td mat-cell class="mat-cell" *matCellDef="let row">{{row.telefono}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="nombreConductor">
+            <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Nombre conductor</th>
+            <td mat-cell class="mat-cell" *matCellDef="let row">
+              {{
+                (row.nombreConductor ? row.nombreConductor : '') + ' ' +
+                (row.apePatConductor ? row.apePatConductor : '') + ' ' +
+                (row.apeMatConductor ? row.apeMatConductor : '')
+              }}
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="fechaRegistro">
+            <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Fecha de registro</th>
+            <td mat-cell class="mat-cell" *matCellDef="let row">{{row.fechaRegistro | date:'dd/MM/yy - HH:mm'}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="usuarioGestion">
+            <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Gestiona</th>
+            <td mat-cell class="mat-cell" *matCellDef="let row">@if(row.usuarioGestion){
+                {{row.usuarioGestion}}
+                }@else{
+                    ---
+                }</td>
+        </ng-container>
+
+        <ng-container matColumnDef="tipopBeneficio">
+            <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Tipo beneficio</th>
+            <td mat-cell class="mat-cell" *matCellDef="let row">
+                @if(row.tipoBeneficio){
+                {{row.tipoBeneficio}}
+                }@else{
+                    ---
+                }
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="tipoPendiente">
+            <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Tipo</th>
+            <td mat-cell class="mat-cell" *matCellDef="let row">
+                <img src="assets/img/robot.png" alt="Pendiente" class="img">
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="tiempoRestante">
+            <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Tiempo Revisión</th>
+            <td mat-cell class="mat-cell" *matCellDef="let row">
+                <mat-chip-set class="custom-chip-set">
+                    <mat-chip class="custom-chip-pendiente"> {{row.fecha2}} </mat-chip>
+                </mat-chip-set>
+            </td>
+        </ng-container>
+
+        <tr class="mat-header-row" mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"
+            (keydown)="handleKeyDown($event, row, i)" [class.selected]="selectedRow === row" [tabindex]="0"
+            (click)="focusRow(i)" (dblclick)="onSelectedCall(row)" #rowRef (contextmenu)="onRightClick($event,row, i)">
+        </tr>
+
+
+        <tr *matNoDataRow>
+            <td class="mat-cell" colspan="4">No hay datos disponibles!</td>
+        </tr>
+
+    </table>
+    <div
+      [style.left]="contextMenuPosition.x"
+      [style.top]="contextMenuPosition.y"
+      [matMenuTriggerFor]="contextMenu"
+      #menuContext="matMenuTrigger"
+      style="position: fixed; visibility: hidden;">
+    </div>
+    <mat-menu #contextMenu="matMenu">
+      <p>Menú</p>
+      <button mat-raised-button class="hybrid-two" (click)="handleAction()">
+            <mat-icon>edit_document</mat-icon>
+            Cancelar registro
+          </button>
+
+    </mat-menu>
+</section>
+
+
+}

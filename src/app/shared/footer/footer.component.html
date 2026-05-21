@@ -1,0 +1,48 @@
+<mat-toolbar class="footer">
+    <div fxLayout="column" fxLayout.gt-sm="row" fxLayout.gt-md="row" fxLayoutAlign="center center" fxLayoutGap="10px">
+        <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="50%" class="flex-container">
+            <mat-list>
+              <mat-list-item>Cab.: <b>{{ data?.usuarioCabina != '' && data?.usuarioCabina != undefined ? data.usuarioCabina : usuarioCabina }}</b></mat-list-item>
+            </mat-list>
+          </div>
+      <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="50%" class="flex-container">
+        <mat-list>
+          @if (data?.oficina != undefined) {
+            <mat-list-item>Ofic. Atenc.: <b>{{ data?.oficina }}</b></mat-list-item>
+          }
+        </mat-list>
+      </div>
+      <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="50%" class="flex-container">
+        <mat-list>
+            @if (data?.gerenciaEmision != undefined) {
+                <mat-list-item>Gte: <b>{{ data?.gerenciaEmision }}</b></mat-list-item>
+            }
+        </mat-list>
+      </div>
+      <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="50%" class="flex-container">
+        <mat-list style="display: flex; align-items: flex-start; justify-content: flex-start;">
+          <mat-list-item style="width: 60%;">
+            @if (data?.agente != undefined) {
+                Agte.: <b>{{ data?.agente }}</b>
+            }
+          </mat-list-item>
+          @if(data.nubeFlag){
+            <mat-list-item style="width: 10%;" (click)="updateReportSISE()" >
+              <mat-icon class="icon-color-prim" style="vertical-align: middle; cursor: pointer;" matTooltip="Generar reporte SISE">cloud_download</mat-icon>
+            </mat-list-item>
+          }
+          @if(hasCobranza){
+            <mat-list-item style="width: 10%;" (click)="openCobranza()">
+              <mat-icon class="icon-color-prim" style="vertical-align: middle; cursor: pointer;" matTooltip="Consulta cobranza">paid</mat-icon>
+            </mat-list-item>
+          }
+          @if(data.cleanHistorial === false){
+            <mat-list-item style="width: 10%;">
+              <mat-icon class="icon-color-prim" style="vertical-align: middle;" (click)="openHistorial()">schedule</mat-icon>
+            </mat-list-item>
+          }
+          <mat-list-item style="width: 20%;">V.: <b style="color: var(--color-secondary);">{{ version }}</b></mat-list-item>
+        </mat-list>
+      </div>
+    </div>
+</mat-toolbar>

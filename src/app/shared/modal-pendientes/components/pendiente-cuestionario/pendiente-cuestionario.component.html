@@ -1,0 +1,63 @@
+@if(isLoading) {
+<div class="loading-spinner">
+  <mat-spinner></mat-spinner>
+</div>
+}@else {
+<section>
+  <table mat-table [dataSource]="infoReport()" class="custom-table">
+    <ng-container matColumnDef="reporte">
+      <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Reporte</th>
+      <td mat-cell class="mat-cell" *matCellDef="let row">{{row.reporte}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="asegurado">
+      <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Asegurado</th>
+      <td mat-cell class="mat-cell" *matCellDef="let row">{{row.asegurado}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="fechaReporte">
+      <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Fecha Reporte</th>
+      <td mat-cell class="mat-cell" *matCellDef="let row">{{row.fechaReporte | date:'dd/MM/yy - HH:mm'}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="usuarioGestion">
+      <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Gestiona</th>
+      <td mat-cell class="mat-cell" *matCellDef="let row">{{row.usuarioGestion}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="quienReporto">
+      <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Reportó</th>
+      <td mat-cell class="mat-cell" *matCellDef="let row">{{row.quienReporto}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="tipoPendiente">
+      <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Tipo</th>
+      <td mat-cell class="mat-cell" *matCellDef="let row">
+        <img src="assets/img/camion-grua.png" alt="Pendiente" class="img">
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="tiempoRestante">
+      <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Tiempo Revisión</th>
+      <td mat-cell class="mat-cell" *matCellDef="let row">
+        <mat-chip-set class="custom-chip-set">
+          <mat-chip class="custom-chip-pendiente"> {{row.fechaReporte2}} </mat-chip>
+        </mat-chip-set>
+      </td>
+    </ng-container>
+
+    <tr class="mat-header-row" mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+    <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index" (keydown)="handleKeyDown($event, row, i)"
+      [class.selected]="selectedRow === row" [tabindex]="0" (click)="focusRow(i)" (dblclick)="onSelectedReport(row)"
+      #rowRef>
+    </tr>
+
+
+    <tr *matNoDataRow>
+      <td class="mat-cell" colspan="4">No hay datos disponibles!</td>
+    </tr>
+
+  </table>
+</section>
+}

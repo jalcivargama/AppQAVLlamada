@@ -1,0 +1,73 @@
+<form [formGroup]="usuarioForm" class="form" EnterNavigationDirective  >
+  <!-- Fila 1 -->
+  <mat-form-field appearance="fill">
+    <mat-label>Nombre</mat-label>
+    <input matInput formControlName="nombre" (keypress)="validateLetters($event)">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Apellido Paterno</mat-label>
+    <input matInput formControlName="apellidoPaterno" (keypress)="validateLetters($event)">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Apellido Materno</mat-label>
+    <input matInput formControlName="apellidoMaterno" (keypress)="validateLetters($event)">
+  </mat-form-field>
+
+  <!-- Fila 2 (Nombre de usuario generado automáticamente) -->
+  <mat-form-field appearance="fill" >
+    <mat-label>Nombre Usuario</mat-label>
+    <input matInput formControlName="usuario" >
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Perfil</mat-label>
+    <mat-select formControlName="perfil" (selectionChange)="onPerfilSeleccionado($event)">
+      <mat-option *ngFor="let perfil of perfiles()" [value]="perfil.idPerfil">{{perfil.nombre}}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+
+  <mat-form-field appearance="fill">
+    <mat-label>Contraseña</mat-label>
+    <input matInput type="password" formControlName="password" readonly autocomplete="off"/>
+  </mat-form-field>
+
+  <!-- Fila 3 (Oficina - Extensión - Estatus) -->
+  <mat-form-field appearance="fill">
+    <mat-label>Oficinas</mat-label>
+    <input #oficinasField type="text" matInput [formControl]="idControl" [matAutocomplete]="auto" (keypress)="validateSpecialsCharacters($event)">
+    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onOptionSelected($event)" [displayWith]="displayFn">
+      <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+        {{ option.idOficina }} | {{ option.oficina | titlecase }}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+
+  <mat-form-field appearance="fill">
+    <mat-label>Extensión</mat-label>
+    <input #extensionField matInput formControlName="extension" (keypress)="validateNumber($event)">
+  </mat-form-field>
+
+  <mat-radio-group formControlName="estatus" aria-label="Select an option">
+    <mat-radio-button value="1">Activo</mat-radio-button>
+    <mat-radio-button value="0">Inactivo</mat-radio-button>
+  </mat-radio-group>
+
+  <!-- Fila 4 (Botones) -->
+
+     <div class="button-row">
+       <button mat-raised-button class="hybrid-two" (click)="limpiarFormulario()">
+         <mat-icon>cleaning_services</mat-icon>Limpiar</button>
+         <button mat-raised-button class="hybrid-two" (click)="guardarUsuario()" [disabled]="usuarioForm.invalid">
+           <mat-icon>check_circle</mat-icon>Registrar</button>
+          </div>
+
+</form>
+
+
+
+
+

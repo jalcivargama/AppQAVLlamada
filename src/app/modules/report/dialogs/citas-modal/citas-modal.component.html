@@ -1,0 +1,135 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-subtitle>Agregar Cita</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <section style="margin-top: 10px;">
+
+      <form [formGroup]="formulario" EnterNavigationDirective>
+
+        <div class="form-row">
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Fecha de la cita</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="fecha" placeholder="DD/MM/YYYY">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="formulario.get('fecha')?.hasError('invalidDate')">
+              Fecha inválida. Use formato DD/MM/YYYY
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Hora de la cita</mat-label>
+            <mat-select formControlName="horaCita" (selectionChange)="closeMenu($event)">
+              <mat-option *ngFor="let hora of horasCatalogo" [value]="hora">
+                {{ hora }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>schedule</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="item-row-parent">
+          <div class="item-row">
+            <p>¿Los datos de la cita se capturarán posteriormente?</p>
+            <mat-checkbox name="ckbCapturaPost" class="fll-width" [checked]="ckbCapturaPost"
+              (change)="onCapturaPostChange($event)">
+            </mat-checkbox>
+          </div>
+          <div class="item-row">
+            <p>Rellenar campos</p>
+            <mat-checkbox name="ckbFillData" class="fll-width" [checked]="ckbFillData"
+              (change)="onFillDataChange($event)">
+            </mat-checkbox>
+          </div>
+          <div class="item-row">
+            <p>Rembolso</p>
+            <mat-checkbox name="ckbReembolso" class="fll-width" [checked]="ckbReembolso"
+              (change)="onReembolsoChange($event)">
+            </mat-checkbox>
+          </div>
+        </div>
+        <mat-card-title-group>
+          <mat-card-subtitle>Datos asegurado</mat-card-subtitle>
+        </mat-card-title-group>
+        <div class="form-parent">
+          <div class="div-form-1">
+            <mat-form-field appearance="fill">
+              <mat-label>Asegurado</mat-label>
+              <input #field matInput formControlName="asegurado" name="input-normal" readonly>
+            </mat-form-field>
+          </div>
+          <div class="div-form-2">
+            <mat-card-title-group>
+              <mat-card-subtitle>Ubicacion origen</mat-card-subtitle>
+            </mat-card-title-group>
+          </div>
+          <div class="div-form-3">
+            <mat-form-field appearance="fill">
+              <mat-label>Estado Origen</mat-label>
+              <input #field matInput formControlName="estadoOrigen" name="input-normal" readonly>
+            </mat-form-field>
+          </div>
+          <div class="div-form-4">
+            <mat-form-field appearance="fill">
+              <mat-label>Municipio Origen</mat-label>
+              <input #field matInput formControlName="municipioOrigen" name="input-normal" readonly>
+            </mat-form-field>
+          </div>
+          <div class="div-form-5">
+            <mat-form-field appearance="fill">
+              <mat-label>Referencias Origen</mat-label>
+              <input #field matInput formControlName="referenciasOrigen" name="input-normal" readonly>
+            </mat-form-field>
+          </div>
+          <div class="div-form-6">
+            <mat-form-field appearance="fill">
+              <mat-label>Coordenadas Origen</mat-label>
+              <input #field matInput formControlName="coordenadasOrigen" name="input-normal" readonly>
+            </mat-form-field>
+          </div>
+          <div class="div-form-7">
+            <mat-card-title-group>
+              <mat-card-subtitle>Ubicacion destino</mat-card-subtitle>
+            </mat-card-title-group>
+          </div>
+          <div class="div-form-8">
+            <mat-form-field appearance="fill">
+              <mat-label>Estado Destino</mat-label>
+              <input #field matInput formControlName="estadoDestino" name="input-normal" readonly>
+            </mat-form-field>
+          </div>
+          <div class="div-form-9">
+            <mat-form-field appearance="fill">
+              <mat-label>Municipio Destino</mat-label>
+              <input #field matInput formControlName="municipioDestino" name="input-normal" readonly>
+            </mat-form-field>
+          </div>
+          <div class="div-form-10">
+            <mat-form-field appearance="fill">
+              <mat-label>Referencias Destino</mat-label>
+              <input #field matInput formControlName="referenciasDestino" name="input-normal" readonly>
+            </mat-form-field>
+          </div>
+          <div class="div-form-11">
+            <mat-form-field appearance="fill">
+              <mat-label>Coordenadas Destino</mat-label>
+              <input #field matInput formControlName="coordenadasDestino" name="input-normal" readonly>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="buttons-bottom">
+          <button mat-raised-button class="hybrid-two" mat-dialog-close>
+            <mat-icon>cancel</mat-icon>
+            Cancelar
+          </button>
+          <button mat-raised-button class="hybrid-two" (click)="guardarCita()"
+            [disabled]="!(ckbFillData || ckbCapturaPost)">
+            <mat-icon>check_circle</mat-icon>
+            Aceptar
+          </button>
+        </div>
+      </form>
+    </section>
+  </mat-card-content>
+</mat-card>

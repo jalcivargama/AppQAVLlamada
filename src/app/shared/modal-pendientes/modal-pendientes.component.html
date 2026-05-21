@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Pendientes</h2>
+<mat-dialog-content>
+    <mat-tab-group>
+        <mat-tab label="Cuestionario">
+            @if (infoCuestionario.length == 0) {
+            <p align="center">Aún no hay datos</p>
+            }@else {
+            <div class="section-card">
+                <app-pendiente-cuestionario [infoReport]="infoCuestionario"></app-pendiente-cuestionario>
+            </div>
+            }
+        </mat-tab>
+        <mat-tab label="Llamadas AMELIA">
+            @if (infoLlamadas.length == 0) {
+            <p align="center">Aún no hay datos</p>
+            }@else {
+                <div class="section-card">
+                    <app-pendiente-llamada [infoLlamadas]="infoLlamadas"></app-pendiente-llamada>
+                </div>
+            }
+        </mat-tab>
+    </mat-tab-group>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-raised-button (click)="refreshInfo()" class="hybrid-two">
+        <mat-icon>cached</mat-icon>
+        Refrescar
+    </button>
+    <button mat-raised-button [mat-dialog-close]="true" class="hybrid-two">
+        <mat-icon>cancel</mat-icon>
+        Cerrar
+    </button>
+</mat-dialog-actions>

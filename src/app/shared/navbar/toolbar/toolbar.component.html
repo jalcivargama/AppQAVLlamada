@@ -1,0 +1,45 @@
+<mat-toolbar>
+    <button mat-icon-button color="primary" (click)="snavToggle()">
+      <mat-icon class="icon-color-sec icon-menu">menu</mat-icon>
+    </button>
+    <!-- <span>Menú</span> -->
+    <span class="spacer"></span>
+    <!-- <label class="date-time">{{ currentDateTime | date:'dd-MM-yyyy • hh:mm:ss a' }}</label> -->
+    <mat-chip class="date-time-c">
+      <span>{{ fechaActual | date:'dd-MM-yyyy • hh:mm:ss a' }}</span>
+    </mat-chip>
+    <!-- <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon color="primary">account_circle</mat-icon>
+    </button> -->
+    <mat-chip [matMenuTriggerFor]="menu">
+      <span matChipAvatar class="avatar-initials">{{ getInitials(nombre) }}</span>
+      <span><b>{{ nombre }}</b></span> •
+      <span class="role">{{ rol }}</span>
+    </mat-chip>
+
+    <!-- @if(rutaActual === 'report'){
+      <button mat-flat-button class="hybrid-two b-top" (click)="openDialogPendientes()">
+        <mat-icon>move_to_inbox</mat-icon>
+        Pendientes
+      </button>
+    } -->
+
+    <mat-menu #menu="matMenu" xPosition="before">
+      <!-- <button mat-menu-item>
+        <mat-icon>person</mat-icon>
+        <span>Cuenta</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>tune</mat-icon>
+        <span>Configuración</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>help</mat-icon>
+        <span>Ayuda</span>
+      </button> -->
+      <button mat-menu-item (click)="signOut()">
+        <mat-icon>exit_to_app</mat-icon>
+        <span>Cerrar sesión</span>
+      </button>
+    </mat-menu>
+</mat-toolbar>

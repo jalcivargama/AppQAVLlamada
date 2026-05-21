@@ -1,0 +1,205 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-subtitle>Segundas Llamadas</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+      <section class="table-container">
+        <table mat-table [dataSource]="dataSource">
+        <ng-container matColumnDef="cti">
+          <th mat-header-cell *matHeaderCellDef> CTI </th>
+          <td mat-cell *matCellDef="let element"> {{element.numCti}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="fecha">
+          <th mat-header-cell *matHeaderCellDef> Fecha </th>
+          <td mat-cell *matCellDef="let element"> {{element.fechaLlamada | date:'dd/MM/yy - HH:mm'}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="usuario">
+          <th mat-header-cell *matHeaderCellDef> Usuario </th>
+          <td mat-cell *matCellDef="let element"> {{element.usuario}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="causa">
+          <th mat-header-cell *matHeaderCellDef> Causa </th>
+          <td mat-cell *matCellDef="let element"> {{element.motivo}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="respuesta">
+          <th mat-header-cell *matHeaderCellDef> Respuesta </th>
+          <td mat-cell *matCellDef="let element"> {{element.respuesta}} </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <tr *matNoDataRow>
+          <td class="mat-cell" colspan="4">No hay datos disponibles!</td>
+        </tr>
+      </table>
+    </section>
+
+
+    <section>
+<mat-card-title-group>
+    <mat-card-subtitle>Datos Generales</mat-card-subtitle>
+  </mat-card-title-group>
+      <form class="grid-2" [formGroup]="datosGenerales">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Reporte</mat-label>
+          <input matInput formControlName="reporte" readonly>
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Asegurado</mat-label>
+          <input matInput formControlName="asegurado" readonly>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Conductor</mat-label>
+          <input matInput formControlName="conductor" readonly>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Vehículo</mat-label>
+          <input matInput formControlName="vehiculo" readonly>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Serie</mat-label>
+          <input matInput formControlName="serie" readonly>
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Placas</mat-label>
+          <input matInput formControlName="placas" readonly>
+        </mat-form-field>
+      </form>
+    </section>
+    <section>
+      <mat-card-title-group style="margin-top: 10px;">
+    <mat-card-subtitle>Causa de la llamada</mat-card-subtitle>
+  </mat-card-title-group>
+      <form [formGroup]="causaCancelacionForm">
+        <mat-form-field appearance="fill">
+          <mat-label>Causa de la llamada</mat-label>
+          <mat-select #field tabindex="0" formControlName="causaSelected" (selectionChange)="causaSelected = $event.value.cveMotivo" autofocus>
+            <mat-option *ngFor="let causa of causasCancelacion" [value]="causa">
+              {{ causa.desMotivo }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </form>
+    </section>
+    <section EnterNavigationDirective>
+      @switch (causaSelected) {
+        @case (1) {
+          <form [formGroup]="motivoCancelacionForm">
+            <mat-form-field appearance="fill">
+              <mat-label>Motivo de cancelación</mat-label>
+              <mat-select #field tabindex="0" formControlName="motivoSelected">
+                <mat-option *ngFor="let motivo of motivosCancelacion" [value]="motivo">
+                  {{ motivo.motivo }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </form>
+        }
+        @case (2) {
+          <form class="grid-2" [formGroup]="origenForm">
+          <mat-form-field appearance="fill" class="full-width span-2">
+              <mat-label>Motivo de cambio de ubicación origen </mat-label>
+              <input matInput formControlName="motivoCambioOrigen">
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Estado</mat-label>
+              <input matInput formControlName="estado" >
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Municipio</mat-label>
+              <input matInput formControlName="municipio" >
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Colonia</mat-label>
+              <input matInput formControlName="colonia" >
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Calle</mat-label>
+              <input matInput formControlName="calle" >
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width span-2">
+              <mat-label>Entre calles y referencia</mat-label>
+              <input matInput formControlName="referencias" >
+            </mat-form-field>
+          </form>
+        }
+        @case (3) {
+          <form class="grid-2" [formGroup]="destinoForm">
+          <mat-form-field appearance="fill" class="full-width span-2">
+              <mat-label>Motivo de cambio de ubicación destino </mat-label>
+              <input matInput formControlName="motivoCambioDestino">
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Estado</mat-label>
+              <input matInput formControlName="estado" >
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Municipio</mat-label>
+              <input matInput formControlName="municipio" >
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Colonia</mat-label>
+              <input matInput formControlName="colonia" >
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Calle</mat-label>
+              <input matInput formControlName="calle" >
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width span-2">
+              <mat-label>Entre calles y referencia</mat-label>
+              <input matInput formControlName="referencias" >
+            </mat-form-field>
+          </form>
+        }
+        @case (4) {
+          <form [formGroup]="arrGruaForm">
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Comentarios de NA</mat-label>
+              <textarea matInput rows="2" formControlName="comentarios"></textarea>
+            </mat-form-field>
+          </form>
+        }
+
+        @case (5) {
+          <form class="grid-3" [formGroup]="quejaForm">
+            <mat-radio-button checked="true">Asegurado</mat-radio-button>
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Quien se queja</mat-label>
+              <input matInput formControlName="quienSeQueja" >
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Telefono contacto</mat-label>
+              <input matInput formControlName="telefonoContacto" maxlength="10">
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width span-3">
+              <mat-label>Comentario de NA</mat-label>
+              <input matInput formControlName="comentariosNA">
+            </mat-form-field>
+          </form>
+        }
+      }
+      <form>
+
+      </form>
+    </section>
+    <div class="buttons-bottom">
+      <button mat-raised-button class="hybrid-two" mat-dialog-close>
+        <mat-icon>cancel</mat-icon>
+        Cancelar
+      </button>
+      <button mat-raised-button class="hybrid-two" (click)="guardarSegndaLlamada()" [disabled]="!causaSelected">
+        <mat-icon>check_circle</mat-icon>
+        Guardar
+      </button>
+    </div>
+  </mat-card-content>
+
+</mat-card>

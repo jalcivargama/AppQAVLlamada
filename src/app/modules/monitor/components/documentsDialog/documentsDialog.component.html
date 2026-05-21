@@ -1,0 +1,140 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-subtitle>Correo por autorización especial</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+
+    <form [formGroup]="correoForm" EnterNavigationDirective>
+      <section class="destinatarios-section section-box">
+        <div class="destinatarios-header">
+          <mat-label>Para:</mat-label>
+          <button mat-raised-button class="hybrid-two" (click)="agregarDestinatario()">
+            <span>Agregar destinatario</span>
+            <mat-icon>person_add</mat-icon>
+          </button>
+
+        </div>
+        <div class="destinatarios-list">
+          <mat-form-field appearance="fill" class="destinatario-field">
+            <mat-label>Correo Comercial</mat-label>
+            <input matInput type="email" required email formControlName="correoComercial" readonly>
+          </mat-form-field>
+          <mat-form-field appearance="fill" class="destinatario-field">
+            <mat-label>Correo Cabina</mat-label>
+            <input matInput type="email" required email formControlName="correoCabina" readonly>
+          </mat-form-field>
+          <mat-form-field appearance="fill" class="destinatario-field">
+            <mat-label>Correo Gerente</mat-label>
+            <input matInput type="email" email formControlName="correoGerente" readonly>
+          </mat-form-field>
+          <ng-container formArrayName="destinatariosOpcionales">
+            <mat-form-field appearance="fill" *ngFor="let control of destinatariosFormArray.controls; let i = index" class="destinatario-field">
+              <mat-label>Destinatario {{i + 1}} (opcional)</mat-label>
+              <input matInput type="email" [formControlName]="i" email>
+              <button *ngIf="destinatariosFormArray.length > 1" mat-icon-button matSuffix (click)="eliminarDestinatario(i)"
+                matTooltip="Eliminar destinatario">
+                <mat-icon>remove_circle</mat-icon>
+              </button>
+            </mat-form-field>
+          </ng-container>
+        </div>
+        <div class="section-asunto">
+          <mat-label>Asunto:</mat-label>
+          <mat-form-field appearance="fill" class="text-field">
+            <mat-label>Asunto del correo</mat-label>
+            <input matInput formControlName="asunto" readonly>
+          </mat-form-field>
+        </div>
+      </section>
+
+      <section class="section-box">
+        <p>Buen día estimado(a)
+          <mat-form-field appearance="fill" class="text-field-destinatario">
+            <mat-label>Destinatario</mat-label>
+            <input #destinatarioRef matInput formControlName="nombre">
+          </mat-form-field>
+        </p>
+        <p>De acuerdo a lo comentado via
+          <mat-form-field appearance="fill" class="text-field-via">
+            <mat-label>Via de comunicación</mat-label>
+            <mat-select #field formControlName="viaComunicacion">
+              <mat-option *ngFor="let via of viaComunicacion" [value]="via.name">
+                {{ via.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          se garantiza el reporte: <span
+            style="font-weight: 500; color: var(--color-primary);">{{dataReport?.reportesise || dataReport?.reportesac}}</span>, ya que tenemos
+          una
+          <!-- <mat-form-field appearance="fill" class="text-field-concepto">
+            <mat-label>Concepto</mat-label>
+            <mat-select #field formControlName="conceptoCorreo">
+              <mat-option *ngFor="let concepto of conceptosCorreo" [value]="{ clave: concepto.clave, concepto: concepto.concepto }">
+                {{ concepto.clave }} - {{ concepto.concepto }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field> -->
+          <mat-form-field appearance="fill" class="text-field-via">
+            <mat-label>Concepto</mat-label>
+            <input matInput formControlName="conceptoCorreo" readonly>
+          </mat-form-field>
+          <!-- afectando la cobertura:
+          <mat-form-field appearance="fill" class="text-field-via">
+            <mat-label>Cobertura y monto</mat-label>
+            <input matInput formControlName="coberturaMonto">
+          </mat-form-field> -->
+        </p>
+          <mat-form-field appearance="fill" class="text-field-comentario">
+            <mat-label>Comentario adicional (Opcional)</mat-label>
+            <input matInput formControlName="comentarioAdicional">
+          </mat-form-field>
+      </section>
+
+      <section>
+        <div class="file-drop-zone" (click)="fileInput.click()"
+          (dragover)="onDragOver($event)">
+          <p>Haz clic para seleccionar o <kbd>Ctrl</kbd> + <kbd>V</kbd> para pegar un archivo .</p>
+          <!-- <button mat-raised-button class="hybrid-two paste-button" (click)="onPasteFile($event)">
+            <mat-icon>content_paste</mat-icon>
+            Pegar archivo
+          </button> -->
+          <input #fileInput type="file" style="display: none;" (change)="onFileSelected($event)" multiple
+            accept=".jpeg, .png, .jpg, .pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .txt" formControlName="document" />
+        </div>
+        <div>
+          <mat-progress-bar *ngIf="isUploading" mode="indeterminate" color="primary"></mat-progress-bar>
+          <div *ngIf="uploadedFiles.length > 0" class="uploaded-files-list">
+            <div *ngFor="let file of uploadedFiles" class="uploaded-file-item">
+              <div class="file-info">
+                <mat-icon class="file-icon">attach_file</mat-icon>
+                <span class="file-name">{{ file.name }}</span>
+                <span class="file-size">({{ (file.size / 1024).toFixed(2) }} KB)</span>
+              </div>
+              <button mat-icon-button matSuffix (click)="removeFile(file)" matTooltip="Eliminar archivo"
+                class="remove-file-btn">
+                <mat-icon>remove_circle</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <div class="buttons-bottom">
+      <button mat-raised-button class="hybrid-two" (click)="closeDialog()">
+        <mat-icon>cancel</mat-icon>
+        Cancelar
+      </button>
+      @if(isLoading){
+        <mat-progress-spinner mode="indeterminate" diameter="24"></mat-progress-spinner>
+      }
+      @if(isCompleted){
+        <mat-icon style="color: green;">check_circle</mat-icon>
+      }
+      <button mat-raised-button class="hybrid-two" (click)="enviarCorreo()" [disabled]="this.correoForm.invalid ">
+        <mat-icon>send</mat-icon>
+        Enviar
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>

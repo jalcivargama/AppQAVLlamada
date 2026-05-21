@@ -1,0 +1,619 @@
+<mat-sidenav-container>
+  <mat-sidenav #snav mode="side">
+    <p style="margin-top: 4px; padding-left: 24px; font-weight: bold;">Menú</p>
+    <mat-divider style="margin-left: 8px; margin-right: 8px; padding-bottom: 12px;"></mat-divider>
+    <mat-nav-list>
+      @for (pantalla of pantallasMenu; track $index) {
+      <mat-list-item [routerLink]="['/' + pantalla.ruta]">
+        <!-- Ícono dinámico -->
+        <mat-icon matListItemIcon>{{ pantalla.icon }}</mat-icon>
+
+        <!-- Texto dinámico -->
+        <p matListItemLine>
+          <span>{{ pantalla.nombre }}</span>
+        </p>
+      </mat-list-item>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+  <!-- <app-sidenav></app-sidenav> -->
+  <mat-sidenav-content>
+      <app-toolbar></app-toolbar>
+      @if (indication != null && indication != undefined) {
+        <div class="indication">
+          Antes de capturar un reporte, desactive o borre los datos personales que se hayan guardado previamente en el navegador, si este es el caso, de clic <b (click)="openTutorial()" style="cursor: pointer;">aquí</b> para realizar el proceso
+          <mat-icon matTooltip="Cerrar indicación" (click)="removeIndication()" style="vertical-align: bottom; float: right; cursor: pointer;">cancel</mat-icon>
+        </div>
+      }
+      <main class="main">
+        <div class="content">
+
+          <mat-card appearance="outlined">
+            <mat-card-header style="justify-content: space-between;">
+              <mat-card-subtitle> Datos generales </mat-card-subtitle>
+              <!-- <mat-icon class="icon-color-prim" matTooltip="Obtener localización">share_location</mat-icon> -->
+            </mat-card-header>
+            @if (barraProgresoDatosGenerales) {
+              <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+            }
+
+            <mat-card-content>
+              <div fxLayout="column" fxLayout.gt-sm="row" fxLayout.gt-md="row" fxLayoutAlign="center center" fxLayoutGap="10px" class="flex-main">
+                <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="25%" class="flex-container">
+                  <mat-list>
+                    <mat-list-item>Ramo: <b>{{ ramo }}</b></mat-list-item>
+                    <mat-list-item>Estatus Póliza:
+                      @if (infoPoliza || infoReporte) {
+                        @if(infoPoliza?.body.poliza.estatusCorto == 'PROCEDE' || infoReporte?.body.estatusCorto == 'PROCEDE') {
+                          <b [matTooltip]="estatusDos" style="color: limegreen;">{{ estatusDos }}</b>
+                        }
+                        @else if ((infoPoliza && (infoPoliza?.body.poliza.estatusCorto == 'NO PROCEDE' || infoPoliza?.body.poliza.estatusCorto == 'SIN POLIZA'))  || (infoReporte && (infoReporte?.body.estatusCorto == 'NO PROCEDE' ||  infoReporte?.body.estatusCorto == 'SIN POLIZA' || infoReporte?.body.estatusCorto == '' || infoReporte?.body.estatusCorto == null))) {
+                          <b [matTooltip]="estatusDos" style="color: crimson;">{{ estatusDos }}</b>
+                        }
+                        @else {
+                          <b [matTooltip]="estatusDos" style="color: #f0cc08;">{{ estatusDos }}</b>
+                        }
+                      }
+                    </mat-list-item>
+                  </mat-list>
+                </div>
+                <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="25%" class="flex-container">
+                  <mat-list style="display: flex; align-items: flex-start;">
+                    <mat-list-item style="width: 50%;">Consulta en: <b style="color: dodgerblue;">{{ consultadoEn }}</b></mat-list-item>
+                    <mat-list-item style="width: 50%; justify-content: end; display: inline-grid;"><b style="color: lightseagreen;">{{ paquete }}</b></mat-list-item>
+                  </mat-list>
+                  <mat-list style="display: flex; align-items: flex-start;">
+                    <mat-list-item style="width: 80%;">P. A. Vial: <b style="color: crimson;">{{ PAVial }}</b></mat-list-item>
+                    <mat-list-item style="width: 20%; justify-content: end; display: inline-grid;">Remolque: <b>{{ remolque }}</b></mat-list-item>
+                  </mat-list>
+                </div>
+                <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="25%" class="flex-container">
+                  <mat-list style="display: flex; align-items: flex-start;">
+                    <mat-list-item style="width: 70%;">Estatus Servicio: <b>{{ estatusUno }}</b></mat-list-item>
+                    @if (this.URLGrabacion !== null && this.URLGrabacion !== undefined && this.URLGrabacion !== '' && this.URLGrabacion.startsWith('http')) {
+                      <mat-list-item  style="width: 5%; justify-content: end; display: inline-grid;">
+                        <mat-icon class="grabacion" (click)="goToRecording()">volume_up</mat-icon>
+                      </mat-list-item>
+                      <mat-list-item style="width: 25%; justify-content: end; display: inline-grid;">
+                        <mat-chip matTooltip="Temporizador" class="timer">
+                          @if(tiempo < 420) {
+                            <mat-icon class="icon-color-yellow" style="vertical-align: middle;">watch</mat-icon>
+                          }
+                          @else if(tiempo >= 420 && tiempo < 600) {
+                            <mat-icon class="icon-color-red" style="vertical-align: middle;">watch</mat-icon>
+                          }
+                          @else if(tiempo >= 600) {
+                            <mat-icon class="icon-color-prim" style="vertical-align: middle;">watch</mat-icon>
+                          }
+                          <span><b>{{ tiempo * 1000 | date:'HH:mm:ss':'UTC' }}</b></span>
+                        </mat-chip>
+                      </mat-list-item>
+                    }@else{
+                      <mat-list-item style="width: 30%; justify-content: end; display: inline-grid;">
+                        <mat-chip matTooltip="Temporizador" class="timer">
+                          @if(tiempo < 420) {
+                            <mat-icon class="icon-color-yellow" style="vertical-align: middle;">watch</mat-icon>
+                          }
+                          @else if(tiempo >= 420 && tiempo < 600) {
+                            <mat-icon class="icon-color-red" style="vertical-align: middle;">watch</mat-icon>
+                          }
+                          @else if(tiempo >= 600) {
+                            <mat-icon class="icon-color-prim" style="vertical-align: middle;">watch</mat-icon>
+                          }
+                          <span><b>{{ tiempo * 1000 | date:'HH:mm:ss':'UTC' }}</b></span>
+                        </mat-chip>
+                      </mat-list-item>
+                    }
+                  </mat-list>
+                  <mat-list style="display: flex; align-items: flex-start;">
+                    <mat-list-item style="width: 55%;">Tipo de Servicio: <b style="color: limegreen;">{{ avPlus }}</b></mat-list-item>
+                    <mat-list-item style="width: 45%; justify-content: end; display: inline-grid;">Cond. Grls: <b>{{ condicionesGenerales }}</b></mat-list-item>
+                  </mat-list>
+                </div>
+                @if(consultoReporte){
+                  <div style="margin-right: 10px;flex: 5%;box-sizing: border-box;max-width: 15%;" (click)="openSegundaLlamada()">
+                    <div class="chat-bubble-icon" matTooltip="Segundas llamadas">
+                      <mat-icon>call</mat-icon>
+                    </div>
+                  </div>
+                }
+                <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="25%" class="flex-container">
+                  <mat-form-field color="primary" style="width: calc(22% - 8px);" appearance="fill">
+                    <mat-label>Ejercicio</mat-label>
+                    <input matInput #ejercicioEle name="ejercicio" type="text" maxlength="2" [(ngModel)]="ejercicio" (input)="characterLimit($event, 2)" (keyup.enter)="setActions($event, reporteSACElemento, 2)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" required tabindex="2">
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml" style="width: calc(28% - 8px);" appearance="fill">
+                    <mat-label>Reporte SAC</mat-label>
+                    <input matInput #reporteSACEle name="reporteSAC" type="text" maxlength="7" [(ngModel)]="reporteSAC" (input)="characterLimit($event, 7)" (keyup.enter)="setActions($event, reporteSISEElemento, 7)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" autofocus autocomplete="off" tabindex="3">
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml" style="width: calc(28% - 8px);" appearance="fill">
+                    <mat-label>Reporte SISE</mat-label>
+                    <input matInput #reporteSISEEle name="reporteSISE" type="text" maxlength="7" [(ngModel)]="reporteSISE" (input)="characterLimit($event, 7)" (keyup.enter)="setActions($event, siniestroElemento, 7)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" autocomplete="off" tabindex="4">
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml" style="width: calc(22% - 8px);" appearance="fill">
+                    <mat-label>Siniestro</mat-label>
+                    <input matInput #siniestroEle name="siniestro" type="text" maxlength="7" [(ngModel)]="siniestro" (input)="characterLimit($event, 7)" (keyup.enter)="setActions($event, comoOcurrio2Elemento, 7)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" autocomplete="off">
+                  </mat-form-field>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card appearance="outlined" style="margin-top: 8px;">
+            <mat-card-header>
+              <mat-card-subtitle> Captura de reporte </mat-card-subtitle>
+            </mat-card-header>
+            @if (barraProgresoCapturaReporte) {
+              <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+            }
+
+            <mat-card-content>
+              <div fxLayout="column" fxLayout.gt-sm="row" fxLayout.gt-md="row" fxLayoutAlign="center center" fxLayoutGap="10px" class="flex-main">
+                <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="25%" class="flex-container">
+                  <mat-form-field class="width-100 readonly" floatLabel="auto" appearance="fill">
+                    <mat-label class="readonly">1. Cómo ocurrió</mat-label>
+                    <mat-select #comoOcurrio2Ele name="comoOcurrio2" [(ngModel)]="comoOcurrio2" (keyup.enter)="setActions($event, telefonoElemento, 0)" readonly tabindex="5">
+                      <mat-option value="ASISTENCIA VIAL - GRUA">ASISTENCIA VIAL - GRUA</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                  <div class="tatuaje-container">
+                    <div>
+                      <mat-form-field color="primary" style="width: 90%;" class="width-100" floatLabel="auto" appearance="fill">
+                        <mat-label>9. Póliza/certificado</mat-label>
+                        <input matInput #polizaEle name="poliza" type="text" [(ngModel)]="poliza" (input)="characterLimit($event, 10)" (keyup.enter)="setActions($event, incisoElemento, 10)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" (blur)="getInsurancePolicyBlur($event, 10)" autocomplete="off" tabindex="13">
+                      </mat-form-field>
+                      <mat-icon #bPolEle class="icon-color-prim" matTooltip="Búsqueda de Póliza por número Serie" (click)="openVin()" style="width: 10%; text-align: end; cursor: pointer;">travel_explore</mat-icon>
+                    </div>
+                    @if(tatuajeInfo) {
+                      @if(tatuajeInfo.color){
+                        <mat-chip [style.backgroundColor]="tatuajeInfo.color" class="custom-tatuaje" [matTooltip]="tatuajeInfo.mensaje">TAT</mat-chip>
+                      }@else{
+                        <mat-chip [style.backgroundColor]="'#828282'" class="custom-tatuaje" [matTooltip]="tatuajeInfo.mensaje">TAT</mat-chip>
+                      }
+                    }
+                  </div>
+                  <mat-form-field color="primary" class="width-100" floatLabel="auto" appearance="fill">
+                    <mat-label>17. Nombre del asegurado</mat-label>
+                    <input matInput #nombreAseguradoEle name="nombreAsegurado" type="text" #nombreAseguradoCtrl="ngModel" [(ngModel)]="nombreAsegurado" style="text-transform: uppercase;" maxlength="50" (input)="characterLimit($event, 110)" (keyup.enter)="setActions($event, marcaElemento, 2)" (focus)="verifyRequiredField($event)" (keypress)="validateLetters($event)" (paste)="validateLettersPaste($event)" required autocomplete="off" tabindex="21">
+                    @if (nombreAseguradoCtrl.invalid && nombreAseguradoCtrl.touched) {
+                      <mat-error></mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+                <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="25%" class="flex-container">
+                  <mat-form-field color="primary" style="width: calc(45% - 5px);" floatLabel="auto" appearance="fill">
+                    <mat-label>2. Teléfono 1</mat-label>
+                    <input matInput #telefonoEle name="telefono" type="text" maxlength="10" #telefonoCtrl="ngModel" [(ngModel)]="telefono" (input)="characterLimit($event, 10)" (blur)="verifyRequiredField($event)" (blur)="setActions($event, telefono2Elemento, 10)" (keyup.enter)="setActions($event, telefono2Elemento, 10)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" (focus)="getNumberFromMITEL()" required autocomplete="off" tabindex="6">
+                    @if (telefonoCtrl.invalid && telefonoCtrl.touched) {
+                        <mat-error></mat-error>
+                    }
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml" style="width: calc(45% - 5px);" floatLabel="auto" appearance="fill">
+                    <mat-label>3. Teléfono 2</mat-label>
+                    <input matInput #telefono2Ele name="telefono2" type="text" maxlength="10" [(ngModel)]="telefono2" (input)="characterLimit($event, 10)" (keyup.enter)="setActions($event, telefono3Elemento, 10)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" autocomplete="off" tabindex="7">
+                  </mat-form-field>
+                  <mat-icon #waEle class="icon-color-prim readonly" matTooltip="Enviar mensaje de WhatsApp" (click)="sendMessageWA()" style="width: 10%; text-align: end; cursor: pointer;">mode_of_travel</mat-icon>
+                  <mat-form-field color="primary" style="width: calc(33% - 3px);" floatLabel="auto" appearance="fill">
+                    <mat-label>10. Inciso</mat-label>
+                    <input matInput #incisoEle name="inciso" type="text" [(ngModel)]="inciso" (input)="characterLimit($event, 4)" (keyup.enter)="setActions($event, endosoElemento, 4)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" (blur)="getInsurancePolicyBlur($event, 0)" autocomplete="off" tabindex="14">
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml readonly" style="width: calc(33% - 3px);" floatLabel="auto" appearance="fill">
+                    <mat-label class="readonly">11. Endoso</mat-label>
+                    <input matInput #endosoEle name="endoso" type="text" [(ngModel)]="endoso" (input)="characterLimit($event, 6)" (keyup.enter)="setActions($event, extensionRCElemento, 6)" readonly autocomplete="off" tabindex="15">
+                  </mat-form-field>
+                  <mat-checkbox #extensionRCEle name="extensionRC" [(ngModel)]="extensionRC" (change)="openRc($event.checked)" color="primary" style="width: calc(33% - 3px);" (keyup.enter)="setActions($event, nombreReportaElemento, 0)" required tabindex="16">12. Ext. RC</mat-checkbox>
+                  <mat-form-field color="primary" class="width-100" floatLabel="auto" appearance="fill">
+                    <mat-label>18. Marca del vehículo</mat-label>
+                    <input matInput #marcaEle name="marca" type="text" #marcaCtrl="ngModel" [(ngModel)]="marca" maxlength="100" (input)="characterLimit($event, 100)" (keyup.enter)="setActions($event, modeloElemento, 2)" (keypress)="validateSpecialsCharacters($event)" (paste)="validateSpecialsCharactersPaste($event)" (focus)="verifyRequiredField($event)" required autocomplete="off" tabindex="22">
+                    @if (marcaCtrl.invalid && marcaCtrl.touched) {
+                      <mat-error></mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+                <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="25%" class="flex-container">
+                  <!-- <mat-checkbox #telefonoExtraEle name="telefonoExtraEle" [(ngModel)]="telefonoExtra" (change)="openThirdPhone($event.checked)" color="primary" style="width: calc(33% - 4px);" tabindex="-1">Tel. ex.</mat-checkbox> -->
+                  <mat-form-field color="primary" style="width: calc(66% - 4px);" floatLabel="auto" appearance="fill">
+                    <mat-label>4. Teléfono Ext +</mat-label>
+                    <input matInput #telefono3Ele name="telefono3" type="text" maxlength="14" [(ngModel)]="telefono3" (input)="characterLimit($event, 14)" (keyup.enter)="setActions($event, fechaReporteElemento, 10)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" autocomplete="off" tabindex="8">
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml readonly" style="width: calc(33% - 4px);" floatLabel="auto" appearance="fill">
+                    <mat-label class="readonly">5. Fecha de Rep.</mat-label>
+                    <input matInput #fechaReporteEle name="fechaReporte" type="date" [(ngModel)]="fechaReporte" (keyup.enter)="setActions($event, horaReporteElemento, 0)" readonly disabled tabindex="9">
+                  </mat-form-field>
+                  <mat-form-field color="primary" style="width: calc(100% - 2px);" floatLabel="auto" appearance="fill">
+                    <mat-label>13. Nombre de quien reporta</mat-label>
+                    <input matInput #nombreReportaEle name="nombreReporta" type="text" #nombreReportaCtrl="ngModel" [(ngModel)]="nombreReporta" maxlength="80" (input)="characterLimit($event, 80)" (keyup.enter)="setActions($event, nombreConductorElemento, 2)" (focus)="verifyRequiredField($event)" (keypress)="validateLetters($event)" (paste)="validateLettersPaste($event)" required autocomplete="off" tabindex="17">
+                    @if (nombreReportaCtrl.invalid && nombreReportaCtrl.touched) {
+                      <mat-error></mat-error>
+                    }
+                  </mat-form-field>
+                  <mat-form-field color="primary" style="width: calc(33% - 4px);" floatLabel="auto" appearance="fill">
+                    <mat-label>19. Modelo</mat-label>
+                    <input matInput #modeloEle name="modelo" type="text" maxlength="4" [(ngModel)]="modelo" min="1926" max="2026" (input)="characterLimit($event, 4)" (keyup.enter)="setActions($event, serieElemento, 4)" (focus)="verifyRequiredField($event)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" autocomplete="off" tabindex="23">
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml" style="width: calc(66% - 4px);" floatLabel="auto" appearance="fill">
+                    <mat-label>20. Serie</mat-label>
+                    <input matInput #serieEle name="serie" type="text" maxlength="18" [(ngModel)]="serie" (input)="characterLimit($event, 18)" (keyup.enter)="setActions($event, placasElemento, 7)" (keypress)="validateSpecialsCharacters($event)" (paste)="validateSpecialsCharactersPaste($event)" (focus)="verifyRequiredField($event)" autocomplete="off" tabindex="24">
+                  </mat-form-field>
+                </div>
+                <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="25%" class="flex-container">
+                  <mat-form-field color="primary" class="readonly" style="width: calc(33% - 6px);" floatLabel="auto" appearance="fill">
+                    <mat-label class="readonly">6. Hr. Reporte</mat-label>
+                    <input matInput #horaReporteEle name="horaReporte" type="text" [(ngModel)]="horaReporte" (keyup.enter)="setActions($event, fechaOcurridoElemento, 0)" readonly disabled tabindex="10">
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml" style="width: calc(33% - 6px);" floatLabel="auto" appearance="fill">
+                    <mat-label>7. Fec. Ocurrido</mat-label>
+                    <input matInput #fechaOcurridoIEle name="fechaOcurrido" [(ngModel)]="fechaOcurrido" [matDatepicker]="fechaOcurridoEle" [max]="fechaMaxima" (dateChange)="selectDateOcurred($event)" (keyup.enter)="setActions($event, horaOcurridoElemento, 0)" tabindex="11">
+                    <mat-datepicker-toggle matIconSuffix [for]="fechaOcurridoEle">
+                      <mat-icon matDatepickerToggleIcon>calendar_month</mat-icon>
+                    </mat-datepicker-toggle>
+                    <mat-datepicker #fechaOcurridoEle></mat-datepicker>
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml" style="width: calc(33% - 6px);" floatLabel="auto" appearance="fill">
+                    <mat-label>8. Hr. Ocurrido</mat-label>
+                    <input matInput #horaOcurridoIEle name="horaOcurrido" type="text" [(ngModel)]="horaOcurrido" (keyup.enter)="setActions($event, polizaElemento, 0)" required tabindex="12">
+                  </mat-form-field>
+                  <ng-template #customCancelBtn>
+                    <button mat-button color="warn">Cancelar</button>
+                  </ng-template>
+                  <ng-template #customConfirmBtn>
+                    <button mat-button color="warn">Aceptar</button>
+                  </ng-template>
+                  <mat-form-field color="primary" style="width: calc(33% - 6px);" floatLabel="auto" appearance="fill">
+                    <mat-label>14. Conductor</mat-label>
+                    <input matInput #nombreConductorEle name="nombreConductor" type="text" #nombreConductorCtrl="ngModel" [(ngModel)]="nombreConductor" maxlength="50" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, apellidoPaternoConductorElemento, 2)" (focus)="verifyRequiredField($event)" (keypress)="validateLetters($event)" (paste)="validateLettersPaste($event)" required autocomplete="off" tabindex="18">
+                    @if (nombreConductorCtrl.invalid && nombreConductorCtrl.touched) {
+                      <mat-error></mat-error>
+                    }
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml" style="width: calc(33% - 6px);" floatLabel="auto" appearance="fill">
+                    <mat-label>15. Apellido Pat.</mat-label>
+                    <input matInput #apellidoPaternoConductorEle name="apellidoPaternoConductor" type="text" #apellidoPaternoConductorCtrl="ngModel" [(ngModel)]="apellidoPaternoConductor" maxlength="50" (input)="characterLimit($event, 50)"(keyup.enter)="setActions($event, apellidoMaternoConductorElemento, 2)" (focus)="verifyRequiredField($event)" (keypress)="validateLetters($event)" (paste)="validateLettersPaste($event)" required autocomplete="off" tabindex="19">
+                    @if (apellidoPaternoConductorCtrl.invalid && apellidoPaternoConductorCtrl.touched) {
+                      <mat-error></mat-error>
+                    }
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml" style="width: calc(33% - 6px);" floatLabel="auto" appearance="fill">
+                    <mat-label>16. Apellido Mat.</mat-label>
+                    <input matInput #apellidoMaternoConductorEle name="apellidoMaternoConductor" type="text" #apellidoMaternoConductorCtrl="ngModel" [(ngModel)]="apellidoMaternoConductor" maxlength="50" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, nombreAseguradoElemento, 2)" (focus)="verifyRequiredField($event)" (keypress)="validateLetters($event)" (paste)="validateLettersPaste($event)" required autocomplete="off" tabindex="20">
+                    @if (apellidoMaternoConductorCtrl.invalid && apellidoMaternoConductorCtrl.touched) {
+                      <mat-error></mat-error>
+                    }
+                  </mat-form-field>
+                  <mat-form-field color="primary" style="width: calc(33% - 6px);" floatLabel="auto" appearance="fill">
+                    <mat-label>21. Placas</mat-label>
+                    <input matInput #placasEle name="placas" type="text" #placasCtrl="ngModel" [(ngModel)]="placas" maxlength="18" (input)="characterLimit($event, 18)" (keyup.enter)="setActions($event, colorElemento, 2)" (keypress)="validateSpecialsCharacters($event)" (paste)="validateSpecialsCharactersPaste($event)" (focus)="verifyRequiredField($event)" required autocomplete="off" tabindex="25">
+                    @if (placasCtrl.invalid && placasCtrl.touched) {
+                      <mat-error></mat-error>
+                    }
+                  </mat-form-field>
+                  <mat-form-field color="primary" class="ml" style="width: calc(33% - 6px);" floatLabel="auto" appearance="fill">
+                    <mat-label>22. Color</mat-label>
+                    <input matInput #colorEle name="color" type="text" #colorCtrl="ngModel" [(ngModel)]="color" [matAutocomplete]="colorAutocomplete" maxlength="25" (input)="characterLimit($event, 25)" (keyup.enter)="setActions($event, tipoBeneficioElemento, 3)"  (focus)="verifyRequiredField($event)" required autocomplete="off" tabindex="26">
+                    @if (colorCtrl.invalid && colorCtrl.touched) {
+                      <mat-error></mat-error>
+                    }
+                    <mat-autocomplete #colorAutocomplete="matAutocomplete" (optionSelected)="selectColor()" (closed)="cleanPanelAutocomplete()">
+                      @for (clr of colores; track clr) {
+                        <mat-option [value]="clr.idColor + ' ' + clr.color">{{clr.color}}</mat-option>
+                      }
+                    </mat-autocomplete>
+                  </mat-form-field>
+                  @if (poliza) {
+                    <mat-list style="width: calc(33% - 6px); display: inline-flex; margin-left: 10px;">
+                      <mat-list-item><b style="color: crimson; font-size: .65rem;">{{tonelajeD}} - {{ tonelaje }}</b></mat-list-item>
+                    </mat-list>
+                  }
+                  @else {
+                    <mat-form-field class="ml" style="width: calc(33% - 6px);" floatLabel="auto" appearance="fill">
+                      <mat-label>23. Tipo</mat-label>
+                      <mat-select #tipoVehiculoEle name="tipoVehiculo" #tipoVehiculoCtrl="ngModel" [(ngModel)]="tipoVehiculo" (selectionChange)="selectVehicleType($event)" (keyup.enter)="setActions($event, ubicacionElemento, 0)" required tabindex="27">
+                        @for (tonelaje of tonelajes; track $index) {
+                          <mat-option [value]="tonelaje.descripcion.charAt(0) + '|' + tonelaje.clave">{{ tonelaje.descripcion.charAt(0) }} - {{ tonelaje.tonelaje }}</mat-option>
+                        }
+                      </mat-select>
+                      @if (tipoVehiculoCtrl.invalid && tipoVehiculoCtrl.touched) {
+                        <mat-error></mat-error>
+                      }
+                    </mat-form-field>
+                  }
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+
+              <div fxLayout="column" fxLayout.gt-sm="row" fxLayout.gt-md="row" fxLayoutAlign="center center" fxLayoutGap="8px" class="flex-main">
+                <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="50%" class="flex-container">
+                  <mat-card appearance="outlined">
+                    <mat-card-header style="justify-content: space-between;">
+                      <mat-card-subtitle> Ubicación Origen </mat-card-subtitle>
+                      <div style="height: 24px;">
+                        @if (envioWA) {
+                          <mat-icon #waCEle #waCTooltip="matTooltip" class="icon-color-prim" matTooltip="Obtener las coordenadas desde WhatsApp" (click)="getCoordinatesFromWA('origen')" style="cursor: pointer;">emergency_share</mat-icon>
+                        }
+                        @if (puedeBuscarMapa) {
+                          <mat-icon class="icon-color-prim" matTooltip="Buscar en el Mapa" (click)="openMap('origen')" style="cursor: pointer">map</mat-icon>
+                        }
+                      </div>
+                    </mat-card-header>
+                    @if (barraProgresoUbicacionOrigen) {
+                      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+                    }
+
+                    <mat-card-content>
+                      <div fxLayout="column" fxLayout.gt-sm="row" fxLayout.gt-md="row" fxLayoutAlign="center center" fxLayoutGap="10px" class="flex-main">
+                        <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="50%" class="flex-container">
+                          <mat-form-field style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>24. Ubicación</mat-label>
+                            <mat-select #ubicacionEle name="ubicacion" #ubicacionCtrl="ngModel" [(ngModel)]="ubicacion" (selectionChange)="selectLocation($event)" (keyup.enter)="setActions($event, estadoOrigenElemento, 0)" required tabindex="28">
+                              <mat-option value="01">Ciudad</mat-option>
+                              <mat-option value="02">Carretero</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                          <mat-form-field color="primary" class="ml" style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>25. Estado</mat-label>
+                            <input matInput #estadoOrigenEle name="estadoOrigen" type="text" #estadoOrigenCtrl="ngModel" [(ngModel)]="estadoOrigen" [matAutocomplete]="estadoOrigenAutocomplete" maxlength="50" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, municipioOrigenElemento, 2)" (blur)="setActions($event, municipioOrigenElemento, 2)"  required autocomplete="off" tabindex="28">
+                            <mat-autocomplete #estadoOrigenAutocomplete="matAutocomplete" (optionSelected)="selectOriginState()" (closed)="cleanPanelAutocomplete()">
+                              @for (st of estadosO?.body; track $index) {
+                                <mat-option [value]="st.claveEstado + ' ' + st.estado">{{ st.estado }}</mat-option>
+                              }
+                            </mat-autocomplete>
+                              @if (estadoOrigenCtrl.invalid && estadoOrigenCtrl.touched) {
+                                <mat-error></mat-error>
+                              }
+                          </mat-form-field>
+                          <mat-form-field color="primary" style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>29. Calle</mat-label>
+                            <input matInput #calleOrigenEle name="calleOrigen" #calleOrigenCtrl="ngModel" [(ngModel)]="calleOrigen" maxlength="160" (input)="characterLimit($event, 160)" (keyup.enter)="setActions($event, entreCallesOrigenElemento, 2)" required autocomplete="off" tabindex="32">
+                            @if (calleOrigenCtrl.invalid && calleOrigenCtrl.touched) {
+                              <mat-error></mat-error>
+                            }
+                          </mat-form-field>
+                          <mat-form-field color="primary" class="ml" style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>30. Entre calles</mat-label>
+                            <input matInput #entreCallesOrigenEle name="entreCallesOrigen" [(ngModel)]="entreCallesOrigen" maxlength="100" (input)="characterLimit($event, 100)" (keyup.enter)="setActions($event, referenciasOrigenElemento, 2)" autocomplete="off" tabindex="33">
+                          </mat-form-field>
+                        </div>
+                        <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="50%" class="flex-container">
+                          <mat-form-field color="primary" style="width: calc(39% - 6px);" floatLabel="auto" appearance="fill">
+                            <mat-label>26. Municipio</mat-label>
+                            <input matInput #municipioOrigenEle name="municipioOrigen" type="text" #municipioOrigenCtrl="ngModel" [(ngModel)]="municipioOrigen" [matAutocomplete]="municipioOrigenAutocomplete" maxlength="100" (input)="characterLimit($event, 100)" (blur)="setActions($event, coloniaOrigenElemento, 3)" (keyup.enter)="setActions($event, coloniaOrigenElemento, 3)"  required autocomplete="off" tabindex="29">
+                            @if (municipioOrigenCtrl.invalid && municipioOrigenCtrl.touched) {
+                              <mat-error></mat-error>
+                            }
+                            <mat-autocomplete #municipioOrigenAutocomplete="matAutocomplete" (optionSelected)="selectOriginMunicipality()" (closed)="cleanPanelAutocomplete()">
+                              @for (mn of municipiosO?.body; track $index) {
+                                <mat-option [value]="mn.idMunicipio + ' ' + mn.municipio">{{ mn.municipio }}</mat-option>
+                              }
+                            </mat-autocomplete>
+                          </mat-form-field>
+                          <mat-form-field color="primary" class="ml" style="width: calc(39% - 6px);" floatLabel="auto" appearance="fill">
+                            <mat-label>27. Colonia</mat-label>
+                            <input matInput #coloniaOrigenEle name="coloniaOrigen" type="text" #coloniaOrigenCtrl="ngModel" [(ngModel)]="coloniaOrigen" [matAutocomplete]="coloniaOrigenAutocomplete" maxlength="50" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, codigoPostalOrigenElemento, 3)"  required autocomplete="off" tabindex="30">
+                            @if (coloniaOrigenCtrl.invalid && coloniaOrigenCtrl.touched) {
+                              <mat-error></mat-error>
+                            }
+                            <mat-autocomplete #coloniaOrigenAutocomplete="matAutocomplete" (optionSelected)="selectOriginColony()" (closed)="cleanPanelAutocomplete()">
+                              @for (cl of coloniasO?.body; track $index) {
+                                <mat-option [value]="cl.idColonia + ' ' + cl.colonia">{{ cl.colonia }}</mat-option>
+                              }
+                            </mat-autocomplete>
+                          </mat-form-field>
+                          <mat-form-field color="primary" class="ml" style="width: calc(21% - 6px);" floatLabel="auto" appearance="fill">
+                            <mat-label>28. C.P.</mat-label>
+                            <input matInput #codigoPostalOrigenEle name="codigoPostalOrigen" type="text" #codigoPostalOrigenCtrl="ngModel" [(ngModel)]="codigoPostalOrigen" (input)="characterLimit($event, 5)" (keyup.enter)="setActions($event, calleOrigenElemento, 5)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" required autocomplete="off" tabindex="31">
+                            @if (codigoPostalOrigenCtrl.invalid && codigoPostalOrigenCtrl.touched) {
+                              <mat-error></mat-error>
+                            }
+                          </mat-form-field>
+                          <mat-form-field color="primary" style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>31. Referencias</mat-label>
+                            <input matInput #referenciasOrigenEle name="referenciasOrigen" [(ngModel)]="referenciasOrigen" maxlength="200" (input)="characterLimit($event, 200)" (keyup.enter)="setActions($event, coordenadasOrigenElemento, 6)" (keypress)="validateSpecialsCharacters($event)" (paste)="validateSpecialsCharactersPaste($event)" autocomplete="off" tabindex="34">
+                          </mat-form-field>
+                          <mat-form-field color="primary" class="ml" style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>32. Coordenadas</mat-label>
+                            <input matInput #coordenadasOrigenEle name="coordenadasOrigen" type="text" #coordenadasOrigenCtrl="ngModel" [(ngModel)]="coordenadasOrigen" maxlength="50" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, estadoDestinoElemento, 20)" (blur)="setActions($event, estadoDestinoElemento, 20)" autocomplete="off" tabindex="35" [required]="!coordenadasRequeridas">
+                            @if (coordenadasOrigenCtrl.invalid && coordenadasOrigenCtrl.touched) {
+                              <mat-error></mat-error>
+                            }
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </mat-card-content>
+                  </mat-card>
+                </div>
+              @if(tipoBeneficio == '001' || tipoBeneficio == '') {
+                <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="50%" class="flex-container">
+                  <mat-card appearance="outlined">
+                    <mat-card-header style="justify-content: space-between;">
+                      <mat-card-subtitle> Ubicación Destino </mat-card-subtitle>
+                      @if (puedeBuscarMapa) {
+                        <mat-icon class="icon-color-prim" matTooltip="Buscar en el Mapa" (click)="openMap('destino')" style="cursor: pointer;">map</mat-icon>
+                      }
+                    </mat-card-header>
+                    @if (barraProgresoUbicacionDestino) {
+                      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+                    }
+
+                    <mat-card-content>
+                      <div fxLayout="column" fxLayout.gt-sm="row" fxLayout.gt-md="row" fxLayoutAlign="center center" fxLayoutGap="10px" class="flex-main">
+                        <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="50%" class="flex-container">
+                          <mat-form-field color="primary" style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>33. Estado</mat-label>
+                            <input matInput #estadoDestinoEle name="estadoDestino" type="text" #estadoDestinoCtrl="ngModel" [(ngModel)]="estadoDestino" [matAutocomplete]="estadoDestinoAutocomplete" maxlength="50" (input)="characterLimit($event, 50)"  (keyup.enter)="setActions($event, municipioDestinoElemento, 2)" (blur)="setActions($event, municipioDestinoElemento, 2)"  required autocomplete="off" tabindex="36">
+                            <mat-autocomplete #estadoDestinoAutocomplete="matAutocomplete" (optionSelected)="selectDestinationState()" (closed)="cleanPanelAutocomplete()">
+                              @for (st of estadosD?.body; track $index) {
+                                <mat-option [value]="st.claveEstado + ' ' + st.estado">{{ st.estado }}</mat-option>
+                              }
+                            </mat-autocomplete>
+                              @if (estadoDestinoCtrl.invalid && estadoDestinoCtrl.touched) {
+                                <mat-error></mat-error>
+                              }
+                          </mat-form-field>
+                          <mat-form-field color="primary" class="ml" style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>34. Municipio</mat-label>
+                            <input matInput #municipioDestinoEle name="municipioDestino" type="text" #municipioDestinoCtrl="ngModel" [(ngModel)]="municipioDestino" [matAutocomplete]="municipioDestinoAutocomplete" maxlength="50" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, coloniaDestinoElemento, 3)" (blur)="setActions($event, coloniaDestinoElemento, 3)"  required autocomplete="off" tabindex="37">
+                            <mat-autocomplete #municipioDestinoAutocomplete="matAutocomplete" (optionSelected)="selectDestinationMunicipality()" (closed)="cleanPanelAutocomplete()">
+                              @for (mn of municipiosD?.body; track $index) {
+                                <mat-option [value]="mn.idMunicipio + ' ' + mn.municipio">{{ mn.municipio }}</mat-option>
+                              }
+                            </mat-autocomplete>
+                              @if (municipioDestinoCtrl.invalid && municipioDestinoCtrl.touched) {
+                                <mat-error></mat-error>
+                              }
+                          </mat-form-field>
+                          <mat-form-field color="primary" style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>37. Calle</mat-label>
+                            <input matInput #calleDestinoEle name="calleDestino" #calleDestinoCtrl="ngModel" [(ngModel)]="calleDestino" maxlength="160" (input)="characterLimit($event, 160)" (keyup.enter)="setActions($event, entreCallesDestinoElemento, 2)" required autocomplete="off" tabindex="40">
+                            @if (calleDestinoCtrl.invalid && calleDestinoCtrl.touched) {
+                              <mat-error></mat-error>
+                            }
+                          </mat-form-field>
+                          <mat-form-field color="primary" class="ml" style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>38. Entre calles</mat-label>
+                            <input matInput #entreCallesDestinoEle name="entreCallesDestino"  [(ngModel)]="entreCallesDestino" maxlength="100" (input)="characterLimit($event, 100)" (keyup.enter)="setActions($event, referenciasDestinoElemento, 2)" autocomplete="off" tabindex="41">
+                          </mat-form-field>
+                        </div>
+                        <div fxFlex="100%" fxFlex.gt-sm="50%" fxFlex.gt-md="50%" class="flex-container">
+                          <mat-form-field color="primary" style="width: calc(79% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>35. Colonia</mat-label>
+                            <input matInput #coloniaDestinoEle name="coloniaDestino" type="text" #coloniaDestinoCtrl="ngModel" [(ngModel)]="coloniaDestino" [matAutocomplete]="coloniaDestinoAutocomplete" maxlength="50" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, codigoPostalDestinoElemento, 3)"  required autocomplete="off" tabindex="38">
+                            <mat-autocomplete #coloniaDestinoAutocomplete="matAutocomplete" (optionSelected)="selectDestinationColony()" (closed)="cleanPanelAutocomplete()">
+                              @for (cl of coloniasD?.body; track $index) {
+                                <mat-option [value]="cl.idColonia + ' ' + cl.colonia">{{ cl.colonia }}</mat-option>
+                              }
+                            </mat-autocomplete>
+                            @if (coloniaDestinoCtrl.invalid && coloniaDestinoCtrl.touched) {
+                              <mat-error></mat-error>
+                            }
+                          </mat-form-field>
+                          <mat-form-field color="primary" class="ml" style="width: calc(21% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>36. C.P.</mat-label>
+                            <input matInput #codigoPostalDestinoEle name="codigoPostalDestino" type="text" #codigoPostalDestinoCtrl="ngModel" maxlength="5" [(ngModel)]="codigoPostalDestino" (input)="characterLimit($event, 5)" (keyup.enter)="setActions($event, calleDestinoElemento, 5)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" autocomplete="off" tabindex="39">
+                          </mat-form-field>
+                          <mat-form-field color="primary" style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>39. Referencias</mat-label>
+                            <input matInput #referenciasDestinoEle name="referenciasDestino" [(ngModel)]="referenciasDestino" maxlength="200" (input)="characterLimit($event, 200)" (keyup.enter)="setActions($event, coordenadasDestinoElemento, 6)" (keypress)="validateSpecialsCharacters($event)" (paste)="validateSpecialsCharactersPaste($event)" autocomplete="off" tabindex="42">
+                          </mat-form-field>
+                          <mat-form-field color="primary" class="ml" style="width: calc(50% - 5px);" floatLabel="auto" appearance="fill">
+                            <mat-label>40. Coordenadas</mat-label>
+                            <input matInput #coordenadasDestinoEle name="coordenadasDestino" type="text" #coordenadasDestinoCtrl="ngModel" [(ngModel)]="coordenadasDestino" maxlength="50" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, guardarReporteElemento, 20)" (blur)="setActions($event, guardarReporteElemento, 20)" autocomplete="off" tabindex="43" [required]="!coordenadasRequeridas">
+                            @if (coordenadasDestinoCtrl.invalid && coordenadasDestinoCtrl.touched) {
+                              <mat-error></mat-error>
+                            }
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </mat-card-content>
+                  </mat-card>
+                </div>
+              }
+              </div>
+
+              <!-- <div fxLayout="column" fxLayout.gt-sm="row" fxLayout.gt-md="row" fxLayoutAlign="center center" fxLayoutGap="10px" class="flex-main">
+                <div fxFlex="100%" fxFlex.gt-sm="100%" fxFlex.gt-md="100%" class="flex-container"> -->
+                  @if (tonelajeD !== 'M') {
+                    @if (cuestionarioAgrupado.length > 0) {
+                      @if (barraProgresoCondicionesGenerales) {
+                        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+                      }
+                        <mat-card appearance="outlined" class="condiciones-traslado-card">
+                          <mat-card-header>
+                            <mat-card-subtitle class="card-title">
+                              Condiciones de traslado
+                            </mat-card-subtitle>
+                          </mat-card-header>
+
+                          <mat-card-content>
+                            <div class="condiciones-grid">
+                              @for (survey of cuestionarioAgrupado; track $index) {
+                                @for (su of survey; track $index) {
+                                  @if (su.descripcion != null && su.descripcion != '') {
+                                    <div class="condicion-item">
+                                      <span class="pregunta">{{su.idPregunta +' '+ su.textoPregunta }}</span>
+                                      <span class="respuesta">
+                                        {{ su.descripcion.replaceAll('|', ', ') }}
+                                      </span>
+                                    </div>
+                                  }
+                                }
+                              }
+                            </div>
+                          </mat-card-content>
+                        </mat-card>
+                    }
+                }
+                <!-- </div>
+              </div>-->
+
+            <!--</mat-tab>
+          </mat-tab-group> -->
+          <!---MAT-TAB-->
+
+          <div class="buttons-bottom">
+            @if(puedeCancelarEdicion) {
+              <button mat-raised-button class="hybrid-two" (click)="cancelPendingEdition()">
+                <mat-icon>cancel</mat-icon>
+                Cancelar
+              </button>
+            }
+            <button mat-raised-button #limpiarButton class="hybrid-two" (click)="clean()" tabindex="46">
+              <mat-icon>cleaning_services</mat-icon>
+              Limpiar
+            </button>
+            @if (!hasSiniestro) {
+              @if (puedeCrear) {
+                @if (!consultoReporte) {
+                  <button mat-raised-button class="hybrid-two" [disabled]="puedeGuardarReporte" (click)="openCitas()">
+                    <mat-icon>edit_calendar</mat-icon>
+                    Cita
+                </button>
+                @if (!contestoCuestionario) {
+                  <button mat-raised-button #contestarCuestionarioEle [disabled]="puedeContestarCuestionario" class="hybrid-two" (click)="handleTipoCuestionario()" tabindex="44">
+                    <mat-icon>tire_repair</mat-icon>
+                    Iniciar cuestionario
+                  </button>
+                }
+                @else {
+                  <button mat-raised-button #contestarCuestionarioEle [disabled]="puedeEditarCuestionario" class="hybrid-two" (click)="editCuestionario()" tabindex="44">
+                    <mat-icon>edit_note</mat-icon>
+                    Editar cuestionario
+                  </button>
+                }
+                <button mat-raised-button #guardarReporteEle [disabled]="puedeGuardarReporte" class="hybrid-two" (click)="saveReport()" tabindex="45">
+                  <mat-icon>check_circle</mat-icon>
+                  Guardar reporte
+                </button>
+              }
+              @else {
+                @if(this.usuarioCabina === 'AMELIA'){
+                  <button mat-raised-button class="hybrid-two" [disabled]="puedeGuardarReporte" (click)="openCitas()">
+                    <mat-icon>edit_calendar</mat-icon>
+                    Cita
+                </button>
+                }
+                @if(this.resultadoCuestionario && this.resultadoCuestionario.length > 0 && this.tonelajeD !== 'M'){
+                  <button mat-raised-button #contestarCuestionarioEle class="hybrid-two" (click)="editCuestionario()" tabindex="44" [disabled]="estatusInvalido">
+                    <mat-icon>edit_note</mat-icon>
+                    Editar cuestionario
+                  </button>
+                }@else {
+                  <button mat-raised-button #contestarCuestionarioEle class="hybrid-two" (click)="handleTipoCuestionario()" tabindex="44" [disabled]="handlePAVial()">
+                    <mat-icon>tire_repair</mat-icon>
+                    Iniciar cuestionario
+                  </button>
+                }
+                <button mat-raised-button #actualizarReporteEle class="hybrid-two" (click)="updateReport()" tabindex="45" [disabled]="handleDisableBotonGuardar()">
+                  <mat-icon>task_alt</mat-icon>
+                  Actualizar reporte
+                </button>
+              }
+            }
+          }
+          </div>
+        </div>
+      </main>
+      <app-footer [data]="{usuarioCabina: usuarioCabina, oficina: oficina, gerenciaEmision: gerenciaEmision, agente: agente, nubeFlag, reporteSAC, reporteID, cobranza, cleanHistorial}"></app-footer>
+    </mat-sidenav-content>
+  </mat-sidenav-container>

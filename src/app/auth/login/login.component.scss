@@ -1,0 +1,51 @@
+main {
+    background: conic-gradient(from 45deg, var(--color-secondary), var(--color-primary));
+    background-size: 180% 180%;
+    animation: gradient-animation 18s ease infinite;
+}
+
+@keyframes gradient-animation {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+}
+
+mat-card {
+    padding: 30px;
+}
+
+mat-card-header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+mat-card-title {
+    font-weight: 500;
+}
+
+mat-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.content-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.buttons-bottom {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 15px;
+}

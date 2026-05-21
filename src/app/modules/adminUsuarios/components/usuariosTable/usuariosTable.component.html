@@ -1,0 +1,98 @@
+<section class="form">
+  <mat-form-field color="primary" appearance="fill">
+    <mat-label>Buscar</mat-label>
+    <input matInput #input name="searchPoliza" type="text" (keyup)="applyFilter($event)" autocomplete="off">
+    <mat-icon matSuffix>search</mat-icon> <!-- Ícono de lupa -->
+  </mat-form-field>
+
+  <div class="table-container">
+    <table mat-table [dataSource]="dataSource" class="custom-table">
+
+      <ng-container matColumnDef="usuario">
+        <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Usuario</th>
+        <td mat-cell *matCellDef="let row">{{ row.usuario | lowercase }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Nombre</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.nombreUsuario + ' ' + row.apellidoPaterno + ' ' + row.apellidoMaterno | titlecase }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Email</th>
+        <td mat-cell *matCellDef="let row">{{ row.usuario + '@qualitas.com.mx'  | lowercase}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="oficina">
+        <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Oficina</th>
+        <td mat-cell *matCellDef="let row">{{ row.oficina}} - {{row.nombreoficina | titlecase}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="extension">
+        <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Extensión</th>
+        <td mat-cell *matCellDef="let row">{{ row.extension }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="perfil">
+        <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Perfil</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.perfilnombre | titlecase }}
+           </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Acciones</th>
+        <td mat-cell *matCellDef="let row" class="actions-column">
+            <mat-icon matTooltip="Resetear Contraseña"
+            matTooltipPosition="above" (click)="puedeModificar ? resetPassword(row) : null">lock_reset</mat-icon>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="estatus">
+        <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Status</th>
+        <td mat-cell *matCellDef="let row">
+          @if(row.estatus === '1'){
+            <mat-chip-set class="custom-chip-set">
+              <mat-chip class="custom-chip-activo">Activo</mat-chip>
+            </mat-chip-set>
+          }
+          @else{
+            <mat-chip-set class="custom-chip-set">
+              <mat-chip class="custom-chip-inactivo">Inactivo</mat-chip>
+            </mat-chip-set>
+          }
+        </td>
+      </ng-container>
+
+      <!-- Encabezado de la tabla -->
+      <tr class="mat-header-row" mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+      <!-- Filas de la tabla -->
+      <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"
+          (keydown)="handleKeyDown($event, row, i)"
+          [class.selected]="selectedRow === row"
+          [tabindex]="0"
+          (click)="focusRow(i)"
+          (dblclick)="irRenovacion(row.id)"
+          #rowRef>
+      </tr>
+
+      <!-- Mensaje cuando no hay datos -->
+      <tr *matNoDataRow>
+        <td class="mat-cell" colspan="5">No hay datos disponibles!</td>
+      </tr>
+
+    </table>
+  </div>
+
+  <div class="buttons-bottom">
+    <!-- Spinner para refrescar -->
+    <mat-spinner *ngIf="loading" diameter="35"></mat-spinner>
+    <button mat-raised-button class="hybrid-two" (click)="getUsers()">
+      <mat-icon>cached</mat-icon>
+      Refrescar
+    </button>
+  </div>
+</section>

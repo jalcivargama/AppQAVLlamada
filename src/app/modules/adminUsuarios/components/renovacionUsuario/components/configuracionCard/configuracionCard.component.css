@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+.config-card {
+  background: linear-gradient(135deg, rgb(241, 238, 238), rgb(199, 208, 208));
+  border-radius: 12px;
+  color: rgb(0, 0, 0);
+  padding: 16px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.permissions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.permission-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.icon.activo {
+  color: #4caf50;
+}
+
+.icon.inactivo {
+  color: #f44336;
+}
+
+
+.mat-mdc-card-subtitle{
+  font-size: 1.1rem !important;
+}

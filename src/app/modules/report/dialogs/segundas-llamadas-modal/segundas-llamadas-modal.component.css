@@ -1,0 +1,84 @@
+:host {
+  display: block;
+}
+.table-container {
+  overflow-y: auto;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  max-height: 150px !important;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  overflow-y: auto;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 8px 8px 0 0;
+}
+/* Hacer sticky el encabezado */
+.mat-header-row {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+}
+
+/* Estilos para encabezados de la tabla */
+th.mat-header-cell {
+  background-color: #26cad62d !important;
+  width: min-content;
+  /* Color personalizado */
+  color: black !important;
+  font-weight: 500;
+  text-align: left;
+  padding: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Bordes redondeados para las esquinas superiores */
+th.mat-header-cell:first-child {
+  border-top-left-radius: 8px;
+}
+
+th.mat-header-cell:last-child {
+  border-top-right-radius: 8px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 10px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 10px;
+}
+.buttons-bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content:flex-end;
+  gap: 0 10px;
+  padding: 10px 0 10px 0;
+}
+section{
+  margin-top: 15px;
+}
+mat-form-field {
+  width: 100%;
+}
+.span-2 {
+  grid-column: span 2;
+}
+
+.span-3 {
+  grid-column: span 3;
+}
+
+.mat-column-cti { max-width: 30px; }
+.mat-column-fecha { width: 140px; }
+.mat-column-usuario { width: 40px; }
+.mat-column-causa { width: 230px; }
+.mat-column-respuesta { width: 670px; }

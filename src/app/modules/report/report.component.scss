@@ -1,0 +1,243 @@
+mat-nav-list {
+  padding: 8px 0 !important;
+}
+.mat-mdc-form-field{
+  padding-bottom: 3px !important;
+}
+mat-error {
+  font-size: 10px;
+}
+.mat-mdc-input-element:required:invalid {
+
+  border-bottom: 2px solid red !important;
+  --mdc-linear-progress-active-indicator-color: red !important;
+    --mdc-outlined-text-field-focus-outline-color: red !important;
+  --mdc-outlined-text-field-outline-color: red !important;
+  --mdc-outlined-text-field-hover-outline-color: red !important;
+  --mdc-filled-text-field-focus-active-indicator-color: red !important;
+}
+
+.buttons-bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.buttons-bottom button:not(:last-child) {
+  margin-right: 8px;
+}
+
+.buttons-nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.question {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.flex-main {
+  align-items: flex-start !important;
+  margin-top: 8px;
+}
+
+.tatuaje-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 16px;
+}
+/* Ajuste para los hijos directos del tatuaje-container */
+.tatuaje-container > div {
+  flex: 1 1 0%;
+  display: flex;
+  align-items: center;
+}
+.tatuaje-container > mat-chip,
+.tatuaje-container > mat-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.cdt {
+  height: 200px;
+  max-height: 200px;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+  transition: height 0.3s ease-in-out;
+}
+
+.cdt.expanded {
+  max-height: none;
+  height: 100%;
+}
+
+mat-card-actions {
+  position: absolute;
+  width: 100%;
+  justify-content: center;
+  bottom: 0;
+  padding: 0;
+}
+
+.more {
+  pointer-events: initial;
+}
+
+.grabacion{
+  color: dimgray;
+  vertical-align: middle
+}
+.grabacion:hover {
+  color: rgb(56, 56, 56);
+  cursor: pointer;
+}
+
+.more.mat-mdc-icon-button {
+  color: var(--color-sextary);
+  background-color: rgba(147, 32, 127, .65);
+  background-color: rgba(16, 154, 177, .65);
+  animation: pulse-animation 2s infinite;
+}
+
+.ext {
+  animation: pulse-animation2 2s infinite;
+  border-radius: 5px;
+}
+
+@keyframes pulse-animation {
+  0% {
+    box-shadow: 0 0 0 0px rgba(0, 0, 0, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(0, 0, 0, 0);
+  }
+}
+
+@keyframes pulse-animation2 {
+  0% {
+    box-shadow: 0 0 0 0px rgba(255, 215, 0, 1) inset;
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(255, 215, 0, 0) inset;
+  }
+}
+
+mat-chip.custom-tatuaje{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-sextary) !important;
+  font-size: 12px;
+  width: fit-content;
+  padding: 0px 3px;
+  border-radius: 28px;
+  --mdc-chip-container-height: 25px;
+  --mdc-chip-container-shape-radius: 28px;
+  --mdc-chip-label-text-color: #ffffff !important;
+}
+.chat-bubble-icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background-color: #6e438d; /* Color similar al de Viber */
+  border-radius: 50%; /* Hace el círculo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(245, 245, 245); /* Color del icono */
+  font-size: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* La “puntita” del globo */
+.chat-bubble-icon::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  right: 24px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid #6e438d; /* mismo color que el fondo */
+  transform: rotate(35deg);
+}
+.chat-bubble-icon:hover {
+  background-color: #5a3270; /* Color más oscuro al pasar el mouse */
+  cursor: pointer;
+}
+////
+.condiciones-traslado-card {
+  margin: 8px 0;
+  padding: 8px 0px;
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.87);
+
+    .title-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  mat-card-content {
+    padding: 16px;
+  }
+
+  .condiciones-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 0.5fr);
+    gap: 8px;
+  }
+
+  .condicion-item {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px;
+    background-color: #f5f5f5;
+    border-radius: 6px;
+    border-left: 3px solid #93207f;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #eeeeee;
+    }
+
+    .pregunta {
+      font-size: 13px;
+      color: rgba(0, 0, 0, 0.6);
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .respuesta {
+      font-size: 14px;
+      color: rgba(0, 0, 0, 0.87);
+      font-weight: 600;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+  }
+}
+
+// Responsive - 1 columna en móviles
+@media (max-width: 768px) {
+  .condiciones-traslado-card {
+    .condiciones-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -1,0 +1,179 @@
+<mat-card appearance="outlined">
+  <mat-card-header style="margin-bottom: 8px;">
+    <mat-card-subtitle>Monitor cobranza</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="header-content">
+      <mat-form-field color="primary" appearance="fill">
+        <mat-label>Buscar</mat-label>
+        <input matInput #input name="searchPoliza" type="text" (keyup)="applyFilter($event)">
+        <mat-icon matSuffix>search</mat-icon> <!-- Ícono de lupa -->
+      </mat-form-field>
+      <p class="p-header">Total Reportes: <span class="span-reportes">{{totalReportes}}</span></p>
+    </div>
+
+
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" class="custom-table">
+
+        <ng-container matColumnDef="motivo">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Motivo</th>
+          <td mat-cell class="mat-cell" *matCellDef="let row">{{row.estatusCorto | titlecase}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="reporte">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Reporte</th>
+          <td mat-cell class="mat-cell" *matCellDef="let row">{{row.reportesise || row.reporte}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="poliza">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Póliza</th>
+          <td mat-cell class="mat-cell" *matCellDef="let row">{{row.poliza || 'SIN POLIZA'}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="fecha">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Fecha</th>
+          <td mat-cell class="mat-cell" *matCellDef="let row">{{row.fechaReporte | date:'dd/MM/yy - HH:mm'}}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="asegurado">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Asegurado</th>
+          <td mat-cell class="mat-cell" *matCellDef="let row">{{row.asegurado | titlecase}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="evento">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Ev</th>
+          <td mat-cell class="mat-cell" *matCellDef="let row">
+            <ng-container [ngSwitch]="row.comoOcurrioUnoEvento">
+              <img *ngSwitchDefault src="assets/img/cono-de-trafico.png" alt="Evento Default" matTooltip="Asistencia Vial"
+                matTooltipPosition="above">
+            </ng-container>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="servicio">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Servicio</th>
+          <td mat-cell class="mat-cell" *matCellDef="let row"> {{row.servicio | titlecase}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="canal">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Canal alta</th>
+          <td mat-cell class="mat-cell" *matCellDef="let row"> {{row.comoOcurrioUnoEvento | titlecase}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="usuario">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Gestión</th>
+
+            <td mat-cell class="mat-cell" *matCellDef="let row">
+              @if(row.estatusCorto === 'SIN POLIZA'){
+              @if(row.usuarioGestionCobranza){
+              {{row.usuarioGestionCobranza | titlecase}}
+              }@else { --- }
+              }@else {
+              @if(row.usuarioGestionCobranza){
+              {{row.usuarioGestionCobranza | titlecase}}
+              }@else { --- } }</td>
+        </ng-container>
+
+        <ng-container matColumnDef="tatuaje">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Tatuaje</th>
+          <td mat-cell class="mat-cell center-cell" *matCellDef="let row">
+            <div class="center-chip-set">
+              @if(row.estatusCorto !== 'SIN POLIZA'){
+                @if(row.tpoliTatus && row.tpoliTatus.length > 0){
+                  <mat-chip-set class="custom-chip-set">
+                      <mat-chip class="custom-tatuaje" [style.backgroundColor]="row.tpoliTatus[0].color"
+                        matTooltip="Ver tatuajes" (click)="openTatuajes(row)">TAT</mat-chip>
+                  </mat-chip-set>
+                }
+              }
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="edocta">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">Estado de cuenta</th>
+          <td mat-cell class="mat-cell center-cell" *matCellDef="let row">
+            @if(row.estatusCorto !== 'SIN POLIZA'){
+              <mat-chip class="custom-edocta" (click)="consultaEdocta(row)">EDOCTA</mat-chip>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="tiempoRevision">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell"> Revisión </th>
+          <td mat-cell class="mat-cell center-cell" *matCellDef="let row">
+            <div class="center-chip-set">
+              @if(row.inicioGestionCobranza) {
+                <mat-chip-set class="custom-chip-set">
+                  <mat-chip [class]="getChipClassRevision(row)"> {{ row.fechaReporte3 }}</mat-chip>
+                </mat-chip-set>
+              }@else{
+                <mat-chip-set class="custom-chip-set">
+                  <mat-chip class="custom-chip">--:--:--</mat-chip>
+                </mat-chip-set>
+              }
+            </div>
+          </td>
+        </ng-container>
+
+
+        <ng-container matColumnDef="tiempoRespuesta">
+          <th mat-header-cell *matHeaderCellDef sticky class="mat-header-cell">  Respuesta </th>
+          <td mat-cell class="mat-cell center-cell" *matCellDef="let row">
+            <div class="center-chip-set">
+              <mat-chip-set class="custom-chip-set">
+                <mat-chip [class]="getChipClassRespuesta(row)"> {{ row.fechaReporte2 }} </mat-chip>
+              </mat-chip-set>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr class="mat-header-row" mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"
+          (keydown)="handleKeyDown($event, row, i)" [class.selected]="selectedRow === row" [tabindex]="0"
+          (click)="focusRow(i)" (dblclick)="openDetailModal(row, i)" #rowRef (contextmenu)="onRightClick($event,row, i)">
+        </tr>
+
+
+        <tr *matNoDataRow>
+          <td class="mat-cell" colspan="4">No hay datos disponibles!</td>
+        </tr>
+
+
+      </table>
+    </div>
+
+    <div class="buttons-bottom">
+
+      <!-- spinner para el refrescar -->
+      <mat-spinner *ngIf="loading" diameter="35"></mat-spinner>
+
+      <button mat-raised-button class="hybrid-two" (click)="getDataMonitor()">
+        <mat-icon>cached</mat-icon>
+        Refrescar ({{secondsUntilRefresh}}s)
+      </button>
+
+    </div>
+
+
+  </mat-card-content>
+</mat-card>
+<div
+  [style.left]="contextMenuPosition.x"
+  [style.top]="contextMenuPosition.y"
+  [matMenuTriggerFor]="contextMenu"
+  #menuTrigger="matMenuTrigger"
+  style="position: fixed; visibility: hidden;">
+</div>
+<mat-menu #contextMenu="matMenu">
+  <p>Menú</p>
+  <button mat-raised-button class="hybrid-two" (click)="obtenerDatos()">
+        <mat-icon>edit_document</mat-icon>
+        Póliza
+      </button>
+
+</mat-menu>

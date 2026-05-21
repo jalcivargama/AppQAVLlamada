@@ -1,0 +1,26 @@
+<mat-card class="config-card">
+  <mat-card-content>
+    @if(isLoading){
+    <section class="section-top">
+      <div class="skeleton skeleton-img"></div>
+      <div class="skeleton skeleton-chip"></div>
+    </section>
+    <section class="section-info">
+      <div class="skeleton skeleton-text"></div>
+      <div class="skeleton skeleton-text short"></div>
+    </section>
+    }@else {
+    <section class="section-top">
+      <img src="assets/img/buscar.png" width="32" alt="Cuestionario" />
+      <mat-chip class="custom-chip">{{ minutes }}</mat-chip>
+    </section>
+    <section class="section-info">
+      <span style="font-weight: 500;">{{ sinPoliza().reporte }}</span>
+      <p class="limit-two-lines">{{ sinPoliza().quienReporto }}</p>
+      @if(sinPoliza().usuarioGestion) {
+        <span style="font-weight: 500;"><mat-icon style="vertical-align: middle;">lock</mat-icon> {{ sinPoliza().usuarioGestion }}</span>
+      }
+    </section>
+    }
+  </mat-card-content>
+</mat-card>

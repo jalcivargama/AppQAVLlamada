@@ -1,0 +1,147 @@
+:host {
+  display: flex;
+  width: 100%;
+
+}
+.button-row {
+  display: flex;
+  flex-direction: row;
+  justify-content:flex-end;
+  padding: 0 0 10px  0;
+  gap:10px;
+  grid-column: span 3; /* Ocupa las 3 columnas */
+}
+
+.info{
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  width: 100%;
+}
+.input-space {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Tres columnas de igual tamaño */
+  gap: 10px; /* Espaciado entre los elementos */
+  align-items: center; /* Alinea verticalmente */
+}
+
+.input-space mat-form-field:nth-child(7)  /* Apellido Materno */
+{
+  grid-column: span 2; /* Estos campos ocuparán dos columnas */
+}
+
+
+
+/* Asegura que los mat-form-field ocupen el ancho disponible */
+ .status {
+  display: flex;
+  width: 150px;
+  cursor: pointer;
+}
+
+
+.usuario-container{
+  display: flex;
+  flex-direction: column;
+  padding: 20px 10px 10px 10px;
+  width: 100%;
+}
+
+.row-section{
+  display: flex;
+  flex-direction: row;
+  justify-content:space-between;
+  align-items: center;
+}
+.row-section-cards{
+  display: flex;
+  flex-direction: row;
+  justify-content:space-between;
+  align-items: center;
+}
+
+.usuario-header {
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+
+
+.usuario-nombre {
+  font-size: 1.3em;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 0.5rem;
+}
+
+.usuario-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: bold;
+  margin: 0 0 0.5rem;
+}
+
+.usuario-status mat-icon {
+  font-size: 1.5em;
+}
+
+.activo {
+  color: green;
+}
+
+.inactivo {
+  color: red;
+}
+
+.usuario-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 0.5rem;
+}
+
+.subtitulo {
+  font-weight: 600;
+  color: #333;
+}
+
+.perfil-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.perfil-tabla th {
+  text-align: left;
+  padding: 8px;
+  background: #26cad62d;
+}
+
+.perfil-tabla td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.button-row {
+  display: flex;
+  justify-content:flex-end;
+  padding-top: 10px;
+}
+
+table{
+  font-weight: 500;
+}
+
+.usuario-sin-id{
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #333;
+  padding-top: 10px;
+}

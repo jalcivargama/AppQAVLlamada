@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>Buscar {{ data == 'origen' ? 'Ubicación Origen' : 'Ubicación Destino' }}</h2>
+@if (barraProgresoMapa) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+<mat-dialog-content>
+    <mat-form-field color="primary" class="width-100" floatLabel="auto" appearance="fill">
+      <mat-label>Buscar un Lugar o mediante Coordenadas</mat-label>
+      <input matInput #buscarEle name="buscar" type="text" [(ngModel)]="buscar" [matAutocomplete]="buscarAutocomplete" maxlength="100" (keyup.enter)="setActions()" (keyup.space)="setActions()" required autocomplete="off" cdkFocusInitial tabindex="100">
+      <mat-autocomplete #buscarAutocomplete="matAutocomplete" (optionSelected)="selectPlace($event)" (closed)="cleanPanelAutocomplete()">
+        @for (lg of lugares; track lg) {
+          <mat-option [value]="lg.place_id + '|' + lg.description">{{lg.description}}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+    <div class="map-container">
+      @if(mapReady){
+        <google-map width="100%" [center]="{ lat: latitud, lng: longitud }" [zoom]="zoom" (mapClick)="onMarkerDragEnd($event)">
+          <map-marker #marcador="mapMarker" [position]="{ lat: latitud, lng: longitud }" [icon]="icono" title="Arrastre el marcador" [options]="opcionesMarcador" (mapDragend)="onMarkerDragEnd($event)" (mapClick)="openInfoWindow(marcador)"></map-marker>
+          <map-info-window #infoWindow>
+            <div>
+              <p>{{ direccion }}</p>
+            </div>
+          </map-info-window>
+        </google-map>
+      }
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-raised-button class="hybrid-two" (click)="cancel()">
+    <mat-icon>cancel</mat-icon>
+    Cancelar
+  </button>
+  <button mat-raised-button #aceptarEle class="hybrid-two" [disabled]="esDisponibleAceptar" (click)="accept()">
+    <mat-icon>check_circle</mat-icon>
+    Aceptar
+  </button>
+</mat-dialog-actions>

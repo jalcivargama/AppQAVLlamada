@@ -1,0 +1,62 @@
+:host {
+  display: flex;
+}
+
+mat-card {
+  width: 100%; /* Asegura que el card se expanda completamente */
+  flex-grow: 1; /* Si está dentro de un contenedor flex, esto lo expandirá */
+  margin: 0; /* Margen lateral mínimo para separación */
+}
+mat-form-field {
+  width: 100%; /* Los campos de formulario ocupan todo el ancho */
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Dos columnas */
+  gap: 0 10px;
+  align-items: center;
+  --mdc-radio-state-layer-size: 35px;
+}
+
+.radio-group{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Estilos para alinear correctamente los radio buttons */
+mat-radio-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+
+.buttons-bottom{
+  padding-top: 24px;
+}
+
+
+div.flex{
+  display: grid;
+  grid-template-columns: repeat(1, 0.45fr 0.55fr);
+  gap: 0 10px;
+  align-items: center;
+}
+
+
+label.info{
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px ; /* Ajusta el valor según el espacio que desees */
+  margin: 10px 0 0 0px;
+
+}

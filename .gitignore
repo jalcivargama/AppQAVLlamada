@@ -1,0 +1,115 @@
+# =========================
+# Dependencias
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Salida de compilación
+# =========================
+dist/
+out-tsc/
+tmp/
+bazel-out/
+
+# =========================
+# Angular (cache)
+# =========================
+.angular/
+.angular/cache/
+
+# =========================
+# Archivos de entorno (sensibles)
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# TypeScript cache
+# =========================
+*.tsbuildinfo
+
+# =========================
+# Cobertura de tests
+# =========================
+coverage/
+*.lcov
+.nyc_output/
+
+# =========================
+# Logs y runtime
+# =========================
+*.log
+logs/
+pids/
+*.pid
+*.seed
+
+# =========================
+# IDEs y editores
+# =========================
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# =========================
+# Sistema operativo
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Lint / herramientas
+# =========================
+.eslintcache
+.stylelintcache
+
+# =========================
+# Cachés y builds adicionales
+# =========================
+.sass-cache/
+.cache/
+.temp/
+tmp/
+temp/
+
+# =========================
+# Testing E2E
+# =========================
+e2e-results/
+cypress/videos/
+cypress/screenshots/
+
+# =========================
+# Otros
+# =========================
+.firebase/
+firebase-debug.log
+
+# Yarn (v2+)
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# Nx (si usas monorepo)
+.nx/cache
+.nx/workspace-data
+
+# Storybook (opcional)
+storybook-static/

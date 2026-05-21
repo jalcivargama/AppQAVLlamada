@@ -1,0 +1,58 @@
+<main class="main">
+    <div class="content-inner">
+        <mat-card>
+            @if (barraProgresoLogin) {
+                <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+            }
+            <mat-card-header>
+                <mat-card-title>Acceso Cabina</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <mat-form-field class="width-100">
+                    <mat-label>Usuario</mat-label>
+                    <input
+                    matInput
+                    #usuarioEle
+                    [formControl]="usuario"
+                    (blur)="updateErrorMessage()"
+                    [(ngModel)]="nombreUsuario"
+                    autofocus
+                    (keyup.enter)="login()"
+                    required
+                    />
+                    @if (usuario.invalid) {
+                    <mat-error>{{ errorMessage() }}</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field class="width-100">
+                    <mat-label>Contraseña</mat-label>
+                    <input matInput [type]="ocultar() ? 'password' : 'text'" [(ngModel)]="contrasena" (keyup.enter)="login()" required />
+                    <button
+                    mat-icon-button
+                    matSuffix
+                    (click)="clickEvent($event)"
+                    [attr.aria-label]="'Hide password'"
+                    [attr.aria-pressed]="ocultar()"
+                    >
+                    <mat-icon>{{ ocultar() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                </mat-form-field>
+                <div class="buttons-bottom width-100">
+                    <button mat-raised-button class="hybrid-two" (click)="login()">
+                        <mat-icon>login</mat-icon>
+                        Acceder
+                    </button>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="footer" style="bottom: 10px; border-top: none !important;">
+        <div fxLayout="row" fxLayout.gt-sm="row" fxLayout.gt-md="row" fxLayoutAlign="center center" fxLayoutGap="10px">
+          <div fxFlex="100%" fxFlex.gt-sm="100%" fxFlex.gt-md="100%" class="flex-container">
+            <mat-list style="display: flex; align-items: center; justify-content: center;">
+              <mat-list-item style="width: 20%; text-align: center;"><b style="color: var(--color-sextary);">V.: {{ version }}</b></mat-list-item>
+            </mat-list>
+          </div>
+        </div>
+    </div>
+</main>

@@ -1,0 +1,97 @@
+
+<mat-card appearance="outlined">
+  <mat-card-header >
+    <mat-card-subtitle>Detalle de Reporte</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form class="form-container" [formGroup]="reportForm">
+      <!-- Fila 1 -->
+      <div class="field"><p>Reporte SISE</p></div>
+      <div class="field"><p>Asegurado</p></div>
+      <div class="field"><p>Póliza</p></div>
+      <span class="field">{{ reportForm.get('reportesise')?.value || reportForm.get('reporte')?.value}}</span>
+      <span class="field">{{ reportForm.value.asegurado | titlecase}}</span>
+      <span class="field">{{ reportForm.value.poliza|| 'Desconocido'}}</span>
+
+      <!-- Fila 2 -->
+      <div class="field"><p>Fecha Ocurrido</p></div>
+      <div class="field"><p>Oficina</p></div>
+      <div class="field"><p>Gestionó</p></div>
+      <span class="field">{{ reportForm.value.fechaReporte | date:'dd/MM/yyyy'}}</span>
+      <!-- <span class="field">{{ reportForm.value.inicioGestionCobranza | date:'dd/MM/yyyy - HH:mm:ss'}}</span> -->
+      <span class="field">{{reportForm.value.oficina || 'Desconocido'}}</span>
+      <span class="field">{{ reportForm.value.usuarioGestionCobranza | titlecase }}</span>
+
+      <!-- Fila 3 -->
+      <div class="field"><p>Reportó</p></div>
+      <div class="field"><p>Servicio</p></div>
+      <div class="field"><p>Cobertura</p></div>
+      <span class="field">{{ reportForm.value.quienReporto || 'Desconocido' | titlecase}}</span>
+      <span class="field">{{ reportForm.value.servicio || 'Desconocido' | titlecase}}</span>
+      <span class="field">{{ reportForm.value.cobertura || 'Desconocido' | titlecase}}</span>
+
+      <!-- Fila 4 (Servicio ocupa toda la fila) -->
+      <div class="field"><p>Inciso</p></div>
+      <div class="field "><p>Marca</p></div>
+      <div class="field"><p>Modelo</p></div>
+      <span class="field">{{ reportForm.value.inciso || 'Desconocido'}}</span>
+      <span class="field">{{ reportForm.get('marca')?.value || 'Desconocido' | titlecase}}</span>
+      <span class="field">{{ reportForm.value.modelo || 'Desconocido'}}</span>
+
+
+      <div class="field"><p>Serie</p></div>
+      <div class="field "><p>Color</p></div>
+      <div class="field"><p>Placa</p></div>
+      <span class="field">{{ reportForm.value.serie || 'Desconocido'}}</span>
+      <span class="field">{{ reportForm.value.color || 'Desconocido' | titlecase}}</span>
+      <span class="field">{{ reportForm.value.placas || 'Desconocido'}}</span>
+
+      <div class="field"><p>Agente</p></div>
+      <div class="field "><p>Vigencia poliza</p></div>
+      <div class="field"><p>Fecha emisión</p></div>
+      <span class="field">{{ reportForm.value.agente || 'Desconocido' | titlecase}}</span>
+      <span class="field">{{ reportForm.value.vigencia || 'Desconocido'}}</span>
+      <span class="field">{{ reportForm.value.fechaEmision || 'Desconocido'}}</span>
+
+
+      <div class="field "><p>Telefono asegurado</p></div>
+      <div class="field"><p>Telefono dos</p></div>
+      <div class="field"><p>Condiciones generales</p></div>
+      <span class="field">{{ reportForm.value.telefonouno }}</span>
+      <span class="field">{{reportForm.value.telefonodos || 'Desconocido'}}</span>
+      <span class="field">{{ reportForm.value.condicionesGenerales || 'Desconocido' | titlecase}}</span>
+
+
+      <div class="field"><p>Estatus</p></div>
+
+      <div class="full-width">
+        <div>
+          @if(reportData?.estatusCorto === 'REVISAR') {
+          <span class="field" style="color: rgb(255, 159, 49);">{{ reportForm.value.polizaestatus || 'Desconocido'}}</span>
+          }@if(reportData?.estatusCorto === 'NO PROCEDE') {
+          <span class="field" style="color: rgb(255, 0, 0);">{{ reportForm.value.polizaestatus || 'Desconocido'}}</span>
+          }@if(reportData?.estatusCorto === 'SIN POLIZA') {
+          <span class="field" style="color: rgb(255, 0, 0);">SIN POLIZA</span>
+          }
+        </div>
+
+        <div>
+          <span style="color: rgb(58, 58, 237);"> {{reportForm.value.paquete}}</span>
+        </div>
+
+        <div style="margin-top: -9px;">
+          @if(reportData?.tpoliTatus && reportData?.tpoliTatus!.length > 0) {
+          <mat-chip class="custom-tatuaje" [style.backgroundColor]="reportData!.tpoliTatus[0].color"
+            matTooltip="Ver tatuaje" (click)="openTatuajes(reportData)">TAT</mat-chip>
+          }
+        </div>
+      </div>
+
+
+
+
+
+    </form>
+  </mat-card-content>
+</mat-card>

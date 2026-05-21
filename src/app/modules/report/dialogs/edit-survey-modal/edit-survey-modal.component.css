@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+.titulo-dialogo {
+  font-size: 24px;
+  font-weight: semibold;
+}
+
+.contenido-dialogo {
+  padding: 16px;
+  max-height: 65vh;
+  overflow: auto;
+  min-width: 560px;
+}
+
+.formulario-pregunta {
+  display: flex;
+  flex-direction: column;
+  margin: 0 13px 20px;
+}
+
+.texto-pregunta {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.campo-respuesta {
+  margin-top: 8px;
+}
+.campo-respuesta-option {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+.opciones-checkbox,
+.opciones-radio {
+  margin-top: 5px;
+}
+
+
+.full-width {
+  width: 100%;
+}
+
+.spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  gap: 12px;
+}
+
+.acciones-dialogo {
+  padding: 8px 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+

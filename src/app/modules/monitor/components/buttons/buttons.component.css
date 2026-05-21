@@ -1,0 +1,10 @@
+:host {
+  display: block;
+}
+
+.buttons-bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content:flex-end;
+  gap: 0 10px;
+}

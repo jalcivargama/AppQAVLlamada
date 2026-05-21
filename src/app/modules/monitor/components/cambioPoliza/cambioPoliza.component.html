@@ -1,0 +1,146 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-subtitle>Cambio poliza</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+
+    <section class="main-section">
+      @if(isLoading === true){
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+      <form [formGroup]="datosPoliza" EnterNavigationDirective>
+        <div class="labels-section" >
+            <mat-form-field appearance="fill">
+              <mat-label>Poliza</mat-label>
+              <input #field matInput formControlName="poliza" name="input-normal" (keydown.enter)="autoCompleteInciso()" (pointermove)="autoCompleteInciso()" (keyup.enter)="$event.preventDefault()" maxlength="10">
+              <mat-icon matSuffix>assignment</mat-icon>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Inicso</mat-label>
+              <input #field matInput formControlName="inciso" name="input-normal" (pointermove)="autoCompleteInciso()" (keydown.enter)="autoCompleteInciso()" (keydown.enter)="getPoliza(1)">
+              <mat-icon matSuffix>list_alt</mat-icon>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Endoso</mat-label>
+              <input #field matInput formControlName="endoso" name="input-normal" maxlength="6" (keydown.enter)="autoCompleteInciso()" (pointermove)="autoCompleteInciso()" (keydown.enter)="getPoliza(2)">
+              <mat-icon matSuffix>description</mat-icon>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Fecha Ocurrido</mat-label>
+              <input #field matInput formControlName="fechaOcurrido" name="input-normal" readonly>
+              <mat-icon matSuffix>calendar_month</mat-icon>
+            </mat-form-field>
+        </div>
+        <div class="status-section">
+          <div class="status-indicators">
+            <div class="status-group">
+              <div class="status-item">
+                <span class="status-text" [ngClass]="{
+                    'status-procede': datosPoliza.value.estatusCorto === 'PROCEDE',
+                    'status-no-procede': datosPoliza.value.estatusCorto === 'NO PROCEDE',
+                    'status-sin-poliza': datosPoliza.value.estatusCorto === 'SIN POLIZA',
+                    'status-revisar': datosPoliza.value.estatusCorto === 'REVISAR',
+                  }">
+                  {{datosPoliza.value.estatusCorto}}
+                </span>
+              </div>
+              <div class="status-item">
+                <span class="status-text" [ngClass]="{
+                    'status-procede': datosPoliza.value.estatusCorto === 'PROCEDE',
+                    'status-no-procede': datosPoliza.value.estatusCorto === 'NO PROCEDE',
+                    'status-sin-poliza': datosPoliza.value.estatusCorto === 'SIN POLIZA',
+                    'status-revisar': datosPoliza.value.estatusCorto === 'REVISAR',
+
+                  }">
+                  {{datosPoliza.value.estatus}}
+                </span>
+              </div>
+            </div>
+            <div class="status-item">
+              <span class="status-text origen">{{datosPoliza.value.origen}}</span>
+            </div>
+            @if(hasAvPlus){
+              <div class="status-item">
+                <span class="status-procede origen">***AV PLUS***</span>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="form-content">
+          <!-- Asegurado -->
+          <div class="form-row">
+            <mat-form-field appearance="fill" class="field-full">
+              <mat-label>Asegurado</mat-label>
+              <input matInput formControlName="asegurado" readonly>
+              <mat-icon matSuffix>person</mat-icon>
+            </mat-form-field>
+          </div>
+
+          <!-- Segunda fila -->
+          <div class="form-row">
+            <mat-form-field appearance="fill" class="field-half">
+              <mat-label>Vehículo</mat-label>
+              <input matInput formControlName="vehiculo" readonly>
+              <mat-icon matSuffix>directions_car</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="field-half">
+              <mat-label>Modelo</mat-label>
+              <input matInput formControlName="modelo" type="number" readonly>
+              <mat-icon matSuffix>calendar_today</mat-icon>
+            </mat-form-field>
+          </div>
+
+          <!-- Tercera fila -->
+          <div class="form-row">
+            <mat-form-field appearance="fill" class="field-third">
+              <mat-label>Serie</mat-label>
+              <input matInput formControlName="serie" readonly>
+              <mat-icon matSuffix>confirmation_number</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="field-third">
+              <mat-label>Placas</mat-label>
+              <input matInput formControlName="placas" readonly>
+              <mat-icon matSuffix>local_shipping</mat-icon>
+            </mat-form-field>
+
+
+            <mat-form-field appearance="fill" class="field-third">
+              <mat-label>Color</mat-label>
+              <input matInput formControlName="color" [matAutocomplete]="colorAutocomplete" #valorInput
+                (keyup.enter)="setColor(valorInput.value)"  #autoTrigger="matAutocompleteTrigger">
+              <mat-icon matSuffix>palette</mat-icon>
+              <mat-autocomplete #colorAutocomplete="matAutocomplete" (optionSelected)="colores = []">
+                @for (clr of colores; track clr) {
+                <mat-option [value]="clr.idColor + ' ' + clr.color">{{clr.color}}</mat-option>
+                }
+              </mat-autocomplete>
+            </mat-form-field>
+
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <div class="buttons-bottom">
+      @if(hasExtensionRC){
+        <button mat-raised-button class="hybrid-two" (click)="openRC()">
+        <mat-icon>check_circle</mat-icon>
+        Extension RC
+      </button>
+      }
+      <button mat-raised-button class="hybrid-two" mat-dialog-close>
+        <mat-icon>cancel</mat-icon>
+        Cancelar
+      </button>
+      <button mat-raised-button class="hybrid-two" (click)="actualizarPoliza()" [disabled]="isButtonDisable">
+        <mat-icon>check_circle</mat-icon>
+        Guardar
+      </button>
+      @if(isLoadingUpdate === true){
+        <mat-progress-spinner mode="indeterminate" diameter="24"></mat-progress-spinner>
+      }
+    </div>
+  </mat-card-content>
+</mat-card>

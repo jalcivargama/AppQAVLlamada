@@ -1,0 +1,97 @@
+<h2 mat-dialog-title>Cuestionario</h2>
+@if (barraProgresoCuestionario) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+<mat-dialog-content>
+  <mat-stepper [linear]="lineal" #stepper labelPosition="bottom">
+    <mat-step [stepControl]="firstFormGroup" state="phone">
+      <form [formGroup]="firstFormGroup">
+        <ng-template matStepLabel>{{ preguntas?.body.idPregunta }}. {{ preguntas?.body.pregunta }}</ng-template>
+        @if (preguntas?.body.tipoPregunta == 'A'){
+          <mat-form-field class="width-100">
+            <mat-label>Escribe una respuesta</mat-label>
+            <input matInput #respuestaEle name="respuesta" formControlName="respuesta" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, (isTheLastQuestion() === false ? siguienteElemento : finalizarElemento), (preguntas?.body.idPregunta == '5' || preguntas?.body.idPregunta == '10' || preguntas?.body.idPregunta == '16') ? 1 : 3, preguntas?.body.idPregunta + '. ' + preguntas?.body.pregunta, 'input')" [required]="preguntas?.body.requerida == 'S' ? true : false" (keypress)="validateNumberLetters($event, preguntas?.body.idPregunta)" (paste)="validateNumberLettersPaste($event, preguntas?.body.idPregunta)" autocomplete="off" cdkFocusInitial>
+          </mat-form-field>
+        }
+        @else if (preguntas?.body.tipoPregunta == 'C'){
+          <mat-form-field class="width-100">
+            <mat-label>Elija una opción</mat-label>
+            <mat-select #respuestaEle name="respuesta" formControlName="respuesta" (selectionChange)="selectAnswerSelect()" (keyup.enter)="setActions($event, (isTheLastQuestion() === false ? siguienteElemento : finalizarElemento), 0,  preguntas?.body.idPregunta + '. ' + preguntas?.body.pregunta, 'select')" [required]="preguntas?.body.requerida == 'S' ? true : false" cdkFocusInitial>
+              @for (cat of preguntas?.body.catResp; track $index) {
+                <mat-option [value]="cat.id + '-' + cat.descripcion">{{ cat.descripcion }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          @if (respuestaSeleccionada?.includes('OTRO')) {
+            <mat-form-field class="width-100">
+              <mat-label>Escribe una respuesta</mat-label>
+              <input matInput #otraRespuestaEle name="otraRespuesta" formControlName="otraRespuesta" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, (isTheLastQuestion() === false ? siguienteElemento : finalizarElemento), (preguntas?.body.idPregunta == '5' || preguntas?.body.idPregunta == '10' || preguntas?.body.idPregunta == '16') ? 1 : 3, preguntas?.body.idPregunta + '. ' + preguntas?.body.pregunta, 'input')" [required]="preguntas?.body.requerida == 'S' ? true : false" (keypress)="validateLetters($event)" (paste)="validateLettersPaste($event)" autocomplete="off" cdkFocusInitial>
+            </mat-form-field>
+          }
+        }
+        @else if (preguntas?.body.tipoPregunta == 'S'){
+          <mat-form-field class="width-100">
+            <mat-label>Escriba una búsqueda</mat-label>
+            <input matInput #respuestaEle name="respuesta" type="text" formControlName="respuesta" [matAutocomplete]="respuestaAutocomplete" maxlength="50" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, (isTheLastQuestion() === false ? siguienteElemento : finalizarElemento), 2, preguntas?.body.idPregunta + '. ' + preguntas?.body.pregunta, 'autocomplete')" (click)="closePanelAutocomplete()" [required]="preguntas?.body.requerida == 'S' ? true : false">
+            <mat-autocomplete #respuestaAutocomplete="matAutocomplete" (optionSelected)="selectAnswerAutocomplete()" (closed)="cleanPanelAutocomplete()">
+              @for (cat of preguntas?.body.catResp; track $index) {
+                @if(preguntas?.body.api.includes("estado")){
+                  <mat-option [value]="cat.claveEstado + ' ' + cat.estado">{{ cat.estado }}</mat-option>
+                }
+                @else {
+                  <mat-option [value]="cat.idMunicipio + ' ' + cat.municipio">{{ cat.municipio }}</mat-option>
+                }
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        }
+        @else{
+          <mat-form-field class="width-100">
+            <mat-label>Elija una o varias opciones</mat-label>
+            <mat-select #respuestaEle name="respuesta" formControlName="respuesta" (selectionChange)="selectAnswerSelect()" (keyup.enter)="setActions($event, (isTheLastQuestion() === false ? siguienteElemento : finalizarElemento), 0,  preguntas?.body.idPregunta + '. ' + preguntas?.body.pregunta, 'select')" [required]="preguntas?.body.requerida == 'S' ? true : false" multiple cdkFocusInitial>
+              @for (cat of preguntas?.body.catResp; track $index) {
+                <mat-option [value]="cat.id + '-' + cat.descripcion">{{ cat.descripcion }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          @if (respuestaSeleccionada?.includes('OTRO')) {
+            <mat-form-field class="width-100">
+              <mat-label>Escribe una respuesta</mat-label>
+              <input matInput #otraRespuestaEle name="otraRespuesta" formControlName="otraRespuesta" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, (isTheLastQuestion() === false ? siguienteElemento : finalizarElemento), (preguntas?.body.idPregunta == '5' || preguntas?.body.idPregunta == '10' || preguntas?.body.idPregunta == '16') ? 1 : 3, preguntas?.body.idPregunta + '. ' + preguntas?.body.pregunta, 'input')" [required]="preguntas?.body.requerida == 'S' ? true : false" (keypress)="validateLetters($event)" (paste)="validateLettersPaste($event)" autocomplete="off" cdkFocusInitial>
+            </mat-form-field>
+          }
+        }
+        <!-- <div class="buttons-nav">
+          <button mat-icon-button matStepperPrevious>
+            <mat-icon color="primary">arrow_back</mat-icon>
+          </button>
+          <button mat-icon-button matStepperNext>
+            <mat-icon color="primary">arrow_forward</mat-icon>
+          </button>
+        </div> -->
+      </form>
+    </mat-step>
+    <ng-template matStepperIcon="phone">
+      <mat-icon>call_end</mat-icon>
+    </ng-template>
+
+  </mat-stepper>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-raised-button #cancelarEle class="hybrid-two" (click)="cancel()">
+    <mat-icon>cancel</mat-icon>
+    Cancelar
+  </button>
+  @if(isTheLastQuestion() === false) {
+  <button mat-raised-button #siguienteEle class="hybrid-two" [disabled]="!esDisponibleSiguiente && preguntas?.body.requerida == 'S'" (click)="next()" >
+    <mat-icon>arrow_forward_ios</mat-icon>
+    Siguiente
+  </button>
+  }
+  @else {
+  <button mat-raised-button #finalizarEle class="hybrid-two" [disabled]="esDisponibleFinalizar" (click)="finish()">
+    <mat-icon>check_circle</mat-icon>
+    Terminar
+  </button>
+  }
+</mat-dialog-actions>

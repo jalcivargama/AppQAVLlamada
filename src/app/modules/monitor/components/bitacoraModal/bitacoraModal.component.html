@@ -1,0 +1,68 @@
+<mat-card appearance="outlined">
+  <mat-card-header style="margin-bottom: 8px;">
+    <mat-card-subtitle>Bitacora</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <section #messagesContainer class="messages-section">
+      @if (dataMessages.length > 0) {
+      @for (mensaje of dataMessages; track $index) {
+      <div class="message-container" [class.own-message]="userSession === mensaje.idUsuario"
+        [class.other-message]="userSession !== mensaje.idUsuario">
+
+        <div class="message-card" [class.own-message]="userSession === mensaje.idUsuario"
+          [class.other-message]="userSession !== mensaje.idUsuario">
+
+          <div class="message-header">
+            <h4 class="user-name">
+              {{ userSession === mensaje.idUsuario ? 'Tú' : mensaje.idUsuario }}
+            </h4>
+          </div>
+
+          <p class="message-content">{{ mensaje.bitacora }}</p>
+
+          <div class="message-footer">
+            <div class="message-time">
+              <span>{{ mensaje.fechaRegistro | date: 'dd/MM/yyyy - HH:mm' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+      } @else {
+      <div class="empty-state">
+        <div class="material-icons">chat_bubble_outline</div>
+        <p>No hay mensajes disponibles.</p>
+      </div>
+      }
+    </section>
+    <div class="message-input-section">
+      <form [formGroup]="BitacoraMessageForm">
+        <div class="input-container">
+          <div class="message-input-wrapper">
+            <textarea
+            class="message-input"
+            placeholder="Escribe tu mensaje..."
+            rows="1"
+            maxlength="500"
+            formControlName="mensajeBitacora"></textarea>
+            <div class="input-actions">
+              <button class="send-btn" title="Enviar mensaje" (click)="enviarMensaje()">
+                <span class="material-icons">send</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+  </div>
+    <section class="buttons-bottom">
+      <button mat-raised-button class="hybrid-two" mat-dialog-close>
+        <mat-icon>cancel</mat-icon>
+        Cancelar
+      </button>
+      <!-- <button mat-raised-button class="hybrid-two" (click)="abrirModalComentarioBitacora()">
+        <mat-icon>check_circle</mat-icon>
+        Agregar comentario
+      </button> -->
+    </section>
+  </mat-card-content>
+</mat-card>

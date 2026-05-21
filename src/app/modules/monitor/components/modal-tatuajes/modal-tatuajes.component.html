@@ -1,0 +1,17 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-subtitle>Tatuajes</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    @for (tatuaje of data.tpoliTatus; track tatuaje.idPoliza) {
+    <mat-chip class="custom-tatuaje" [style.backgroundColor]="tatuaje.color">{{tatuaje.mensaje}}</mat-chip>
+    }
+  </mat-card-content>
+
+  <mat-card-actions align="end" class="buttons-bottom">
+    <button mat-raised-button class="hybrid-two" [matDialogClose]="true">
+      <mat-icon>clear</mat-icon>
+      Cerrar
+    </button>
+  </mat-card-actions>
+</mat-card>

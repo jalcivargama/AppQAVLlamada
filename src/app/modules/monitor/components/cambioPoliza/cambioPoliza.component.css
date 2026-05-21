@@ -1,0 +1,86 @@
+:host {
+  display: block;
+}
+
+.main-section{
+  border-radius: 12px;
+  border: 1px solid #c0d4dc;
+  padding: 15px 10px 10px 10px;
+}
+.labels-section {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #e9ecef;
+}
+.status-section {
+  margin-bottom: 12px;
+}
+.status-group{
+  display: flex;
+}
+
+.status-indicators {
+  display: flex;
+  justify-content: space-between;
+}
+.status-item {
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-content {
+  margin-bottom: 0;
+}
+
+.form-row{
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+.form-row:last-of-type {
+  margin-bottom: 0;
+}
+.field-full {
+  flex: 1;
+}
+
+.field-half {
+  flex: 0.5;
+}
+
+.field-third {
+  flex: 0.33;
+}
+
+
+.origen{
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(29, 108, 255);
+}
+
+.status-no-procede{
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(255, 29, 29);
+}
+
+.status-procede{
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(105 195 70)
+}
+.status-sin-poliza{
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(255, 29, 29);
+}
+.status-revisar{
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(255, 159, 49)
+}

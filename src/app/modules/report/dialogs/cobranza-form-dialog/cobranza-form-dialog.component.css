@@ -1,0 +1,129 @@
+:host {
+  display: block;
+}
+.buttons-bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content:flex-end;
+  gap: 0 10px;
+  padding: 10px 0 10px 0;
+}
+.main-container {
+  max-height: 865px; /* Ajusta según necesidad */
+  overflow-y: auto;
+  border-radius: 8px;
+  width: 100%; /* Ocupa todo el ancho de la pantalla */
+  max-width: 100vw;
+}
+
+/* Pantallas muy grandes (ej. monitores de escritorio > 1440px) */
+@media (min-width: 1830px) {
+  .main-container {
+    max-height: 720px;
+  }
+}
+
+/* Pantallas medianas (ej. laptops pequeños o tablets horizontales) */
+@media (min-width: 768px) and (max-width: 1813px) {
+  .main-container {
+    max-height: 510px;
+  }
+}
+
+/* Pantallas pequeñas (ej. móviles o tablets verticales) */
+@media (max-width: 767px) {
+  .main-container {
+    max-height: 300px;
+  }
+}
+
+.search-bar {
+  margin-left: 15px;
+  margin-right: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+  grid-template-rows: auto auto; /* 2 filas */
+  gap: 16px;
+  padding: 12px;
+}
+
+.info-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.formulario-card{
+  grid-column: span 2;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 10px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 10px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+.span-3 {
+  grid-column: span 3;
+}
+
+.estatus-vencida {
+  color: #c62828;
+  font-weight: bold;
+}
+
+.form-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.title-form {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #00695c; /* Verde moderno */
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.5rem;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.radio-group{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-full {
+  grid-column: span 2; /* Comentarios ocupa ancho completo */
+}
+
+.mat-mdc-form-field-icon-suffix>.mat-icon{
+  padding: 0 !important;
+}

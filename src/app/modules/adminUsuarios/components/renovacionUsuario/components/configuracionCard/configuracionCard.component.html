@@ -1,0 +1,27 @@
+<mat-card class="config-card">
+    <mat-card-header>
+        <mat-card-subtitle>
+            {{ configuracion().pantallaDescripcion | titlecase}}
+        </mat-card-subtitle>
+    </mat-card-header>
+    <!-- <mat-divider></mat-divider> -->
+    <mat-card-content>
+        <!-- <p class="section-title">Permisos Otorgados</p> -->
+        
+        <div class="permissions">
+            <div class="permission-item">
+                <span>Alta:</span>
+                <mat-icon class="icon" [ngClass]="{'activo': configuracion().alta === 1, 'inactivo': configuracion().alta !== 1}">
+                  {{ configuracion().alta === 1 ? 'check_circle' : 'cancel' }}
+                </mat-icon>
+            </div>
+
+            <div class="permission-item">
+                <span>Modificación:</span>
+                <mat-icon class="icon" [ngClass]="{'activo': configuracion().modificacion === 1, 'inactivo': configuracion().modificacion !== 1}">
+                  {{ configuracion().modificacion === 1 ? 'check_circle' : 'cancel' }}
+                </mat-icon>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>

@@ -1,0 +1,238 @@
+/* Centrado de columnas específicas */
+.center-cell {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.center-chip-set {
+  display: flex;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+}
+:host {
+  display: block;
+}
+
+/* Contenedor con scroll para la tabla */
+.table-container {
+  overflow-y: auto;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* Pantallas muy grandes (ej. monitores de escritorio > 1440px) */
+@media (min-width: 1830px) {
+  .table-container {
+    max-height: 720px;
+  }
+}
+
+/* Pantallas medianas (ej. laptops pequeños o tablets horizontales) */
+@media (min-width: 768px) and (max-width: 1813px) {
+  .table-container {
+    max-height: 500px;
+  }
+}
+
+/* Pantallas pequeñas (ej. móviles o tablets verticales) */
+@media (max-width: 767px) {
+  .table-container {
+    max-height: 300px;
+  }
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  overflow-y: auto;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 8px 8px 0 0;
+}
+
+
+
+/* Hacer sticky el encabezado */
+.mat-header-row {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+}
+
+/* Estilos para encabezados de la tabla */
+th.mat-header-cell {
+  background-color: #26cad62d !important;
+  width: min-content;
+  /* Color personalizado */
+  color: black !important;
+  font-weight: 500;
+  text-align: left;
+  padding: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Bordes redondeados para las esquinas superiores */
+th.mat-header-cell:first-child {
+  border-top-left-radius: 8px;
+}
+
+th.mat-header-cell:last-child {
+  border-top-right-radius: 8px;
+}
+
+
+/* Estilos para los chips */
+mat-chip.custom-chip {
+
+  /* color: var(--color-sextary) !important; */
+  color: var(--color-sextary) !important;
+  font-size: 12px;
+  width: 100px;
+  padding: 0px 3px;
+  border-radius: 28px;
+
+  --mdc-chip-elevated-container-color: rgba(104, 20, 81, 0.481);
+  /* --mdc-chip-elevated-container-color:rgb(244, 226, 241); */
+  --mdc-chip-container-height: 25px;
+  --mdc-chip-container-shape-radius: 28px;
+
+}
+
+mat-chip.custom-tatuaje{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-sextary) !important;
+  font-size: 12px;
+  width: fit-content;
+  padding: 0px 3px;
+  border-radius: 28px;
+  --mdc-chip-container-height: 25px;
+  --mdc-chip-container-shape-radius: 28px;
+}
+
+mat-chip.custom-edocta{
+  color: var(--color-sextary) !important;
+  font-size: 12px;
+  width: 70px;
+  padding-left: 0px !important;
+  padding-right: 5px;
+  border-radius: 28px;
+
+  --mdc-chip-elevated-container-color: rgba(46, 183, 210, 0.604);
+  /* --mdc-chip-elevated-container-color:rgb(244, 226, 241); */
+  --mdc-chip-container-height: 25px;
+  --mdc-chip-container-shape-radius: 28px;
+}
+mat-chip.custom-edocta:hover {
+  cursor: pointer;
+  background-color: rgba(46, 183, 210, 0.871);
+}
+mat-chip.custom-chip-revision {
+
+  color: var(--color-sextary) !important;
+  font-size: 12px;
+  width: 100px;
+  padding: 0px 3px;
+  border-radius: 28px;
+
+  --mdc-chip-label-text-color: var(--color-sextary) !important;
+  --mdc-chip-elevated-container-color: rgba(189, 6, 30, 0.568);
+  --mdc-chip-container-height: 25px;
+  --mdc-chip-container-shape-radius: 28px;
+
+}
+
+mat-chip.custom-chip-revision {
+  color: var(--color-sextary) !important;
+  font-size: 12px;
+  width: 100px;
+  padding: 0px 3px;
+  border-radius: 28px;
+  --mdc-chip-label-text-color: var(--color-sextary) !important;
+  --mdc-chip-container-height: 25px;
+  --mdc-chip-container-shape-radius: 28px;
+}
+
+mat-chip.custom-chip-verde {
+  --mdc-chip-elevated-container-color: rgba(20, 104, 54, 0.481);
+}
+
+mat-chip.custom-chip-amarillo {
+  --mdc-chip-elevated-container-color: rgba(122, 121, 27, 0.481);
+}
+
+mat-chip.custom-chip-rojo {
+  --mdc-chip-elevated-container-color: rgba(189, 6, 30, 0.568);
+}
+
+
+.mat-mdc-chip-set .mdc-evolution-chip {
+  margin: 0 0 0 8px !important;
+}
+
+.custom-chip.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__text-label {
+  color: var(--color-sextary) !important;
+}
+
+.custom-chip-revision.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__text-label {
+  color: var(--color-sextary) !important;
+}
+.custom-tatuaje.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__text-label {
+  color: var(--color-sextary) !important;
+}
+.custom-edocta.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__text-label {
+  color: var(--color-sextary) !important;
+}
+
+/* Ícono de búsqueda */
+.mat-mdc-form-field-icon-prefix>.mat-icon,
+.mat-mdc-form-field-icon-suffix>.mat-icon {
+  padding: 0 !important;
+}
+
+
+.buttons-bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: 0 10px;
+  padding: 10px 0 10px 0;
+}
+
+.focused-row {
+  background-color: #93207f !important;
+  box-shadow: 0 0 5px rgba(234, 234, 243, 0.87);
+  color: #fff !important;
+}
+
+img {
+  width: 21px;
+  height: 21px;
+}
+
+.mat-mdc-menu-panel {
+  padding: 10px !important;
+}
+
+.header-content{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.p-header{
+  color: #109ab1;
+  font-size: large;
+  font-weight: 500;
+}
+
+.span-reportes{
+  color: #8f257c;
+  font-weight: bold;
+}

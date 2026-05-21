@@ -1,0 +1,38 @@
+<h2 mat-dialog-title>Extensión RC +</h2>
+<mat-dialog-content>
+    <mat-form-field color="primary" class="width-100" floatLabel="auto" appearance="fill">
+      <mat-label>Marca</mat-label>
+      <input matInput #marcaEle name="marca" type="text" [(ngModel)]="marca" maxlength="100" (input)="characterLimit($event, 100)"(keyup.enter)="setActions($event, modeloElemento, 2)" required autocomplete="off" tabindex="50">
+    </mat-form-field>
+    <mat-form-field color="primary" class="width-100" floatLabel="auto" appearance="fill">
+      <mat-label>Modelo</mat-label>
+      <input matInput #modeloEle name="modelo" type="text" maxlength="4" [(ngModel)]="modelo" min="1926" max="2026" (input)="characterLimit($event, 4)" (keyup.enter)="setActions($event, serieElemento, 4)" (keypress)="validateNumber($event)" (paste)="validateNumberPaste($event)" required autocomplete="off" tabindex="51">
+    </mat-form-field>
+    <mat-form-field color="primary" class="width-100" floatLabel="auto" appearance="fill">
+      <mat-label>Serie</mat-label>
+      <input matInput #serieEle name="serie" type="text" maxlength="17" [(ngModel)]="serie" (input)="characterLimit($event, 17)" (keyup.enter)="setActions($event, colorElemento, 7)" autocomplete="off" tabindex="52">
+    </mat-form-field>
+    <mat-form-field color="primary" class="width-100" floatLabel="auto" appearance="fill">
+      <mat-label>Color</mat-label>
+      <input matInput #colorEle name="color" type="text" [(ngModel)]="color" [matAutocomplete]="colorAutocomplete" maxlength="25" (input)="characterLimit($event, 25)" (keyup.enter)="setActions($event, placaElemento, 3)" (click)="closePanelAutocomplete()" required autocomplete="off" tabindex="53">
+      <mat-autocomplete #colorAutocomplete="matAutocomplete" (optionSelected)="selectColor()" (closed)="cleanPanelAutocomplete()">
+        @for (clr of colores; track clr) {
+          <mat-option [value]="clr.idColor + ' ' + clr.color">{{clr.color}}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+    <mat-form-field color="primary" class="width-100" floatLabel="auto" appearance="fill">
+      <mat-label>Placa</mat-label>
+      <input matInput #placaEle name="placas" type="text" [(ngModel)]="placas" maxlength="20" (input)="characterLimit($event, 20)" (keyup.enter)="setActions($event, aceptarElemento, 2)" required autocomplete="off" tabindex="54">
+    </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-raised-button class="hybrid-two" (click)="cancel()">
+    <mat-icon>cancel</mat-icon>
+    Cancelar
+  </button>
+  <button mat-raised-button #aceptarEle class="hybrid-two" (click)="accept()"tabindex="55">
+    <mat-icon>check_circle</mat-icon>
+    Aceptar
+  </button>
+</mat-dialog-actions>

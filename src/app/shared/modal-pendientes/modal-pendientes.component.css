@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+.section-card {
+  display: grid; /* Activa el modo grid layout */
+  gap: 16px; /* Espaciado entre columnas y filas */
+  padding: 10px 0; /* Espaciado interno del contenedor */
+  max-height: 270px;
+  min-height: 150px;
+  overflow-x: hidden;
+}

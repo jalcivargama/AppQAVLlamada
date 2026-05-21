@@ -1,0 +1,143 @@
+.modal-card {
+      width: 90vw;
+      max-width: 1200px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .latest-badge mat-chip {
+      background-color: #902e80 !important;
+      font-weight: 600;
+      height: 28px !important;
+
+
+      --mdc-chip-label-text-color: #ffffff;
+    }
+
+    .close-button {
+      margin-left: auto;
+    }
+
+    mat-card-content {
+      flex: 1;
+      overflow: hidden;
+      padding: 0 !important;
+    }
+
+    .timeline-container {
+      overflow: auto;
+      max-height: calc(85vh - 200px);
+      padding: 16px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 30px; /* space for the line */
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px; /* center of the dots */
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: #8b1c79; /* primary purple */
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -23px;
+      top: 10px;
+      width: 15px;
+      height: 15px;
+      background-color: #942a82; /* secondary teal */
+      border-radius: 50%;
+      border: 2px solid #93207f;
+    }
+
+    .timeline-content {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .title-description{
+      color: #000000be;
+      font-weight: 600;
+      font-size: larger;
+    }
+    .title-user{
+      color: #000000a1;
+      font-size: medium;
+      margin-left: 15px;
+    }
+    .description{
+      color: #363536be;
+      font-weight: 500;
+    }
+
+    .timeline-content.left {
+      margin-left: 20px;
+    }
+
+
+    .timeline-date {
+      font-weight: bold;
+      color: #932080be;
+      margin-bottom: 8px;
+    }
+
+    .timeline-details {
+      line-height: 1.4;
+    }
+
+    .timeline-item:hover .timeline-content {
+      background-color: rgba(147, 32, 128, 0.05); /* light purple overlay */
+    }
+    .heading-card{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .timeline-content.left, .timeline-content.right {
+        margin-left: 10px;
+        margin-right: 10px;
+        text-align: left;
+      }
+
+      .timeline {
+        padding-left: 20px;
+      }
+
+      .timeline-dot {
+        left: -15px;
+      }
+    }
+
+
+
+    @media (max-width: 768px) {
+      .modal-card {
+        width: 95vw;
+        max-height: 90vh;
+      }
+
+      .historial-table {
+        font-size: 12px;
+      }
+
+      .descripcion-cell {
+        max-width: 250px;
+      }
+    }

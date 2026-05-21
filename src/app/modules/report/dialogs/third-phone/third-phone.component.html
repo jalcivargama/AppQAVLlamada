@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>Teléfono extra</h2>
+<mat-dialog-content>
+    <mat-form-field color="primary" class="width-100">
+        <mat-label>Teléfono</mat-label>
+        <input matInput type="text" [(ngModel)]="phoneThree">
+    </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-raised-button class="hybrid-two" (click)="cancel()">
+    <mat-icon>cancel</mat-icon>
+    Cancelar
+  </button>
+  <button mat-raised-button class="hybrid-two" (click)="accept()">
+    <mat-icon>check_circle</mat-icon>
+    Aceptar
+  </button>
+</mat-dialog-actions>

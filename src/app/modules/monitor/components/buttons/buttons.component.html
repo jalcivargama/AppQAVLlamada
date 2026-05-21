@@ -1,0 +1,48 @@
+<!-- <mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-subtitle>Acciones</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content> -->
+
+    <div class="buttons-bottom">
+      <button mat-raised-button class="hybrid-two" (click)="cancelarFormulario()">
+        <mat-icon>cancel</mat-icon>
+        Cancelar
+      </button>
+
+      <button mat-raised-button class="hybrid-two" (click)="abrirModalBitacora()">
+        <mat-icon>chat</mat-icon>
+        Bitacora
+      </button>
+
+      <button mat-raised-button class="hybrid-two" (click)="abrirModalCambioPoliza()">
+        <mat-icon>edit_document</mat-icon>
+        Póliza
+      </button>
+
+      <button mat-raised-button class="hybrid-two" (click)="openEdocta()">
+        <mat-icon>description</mat-icon>
+        Edocta
+      </button>
+
+      <!-- <button mat-raised-button class="hybrid-two"  (click)="limpiarFormulario()">
+        <mat-icon>cleaning_services</mat-icon>
+        Limpiar
+      </button> -->
+      @if(this.reportData?.reportesise || this.reportData?.reportesac){
+        <button mat-raised-button class="hybrid-two" (click)="abrirModalDocumentos()" [disabled]="!isCorreoFormValid()">
+          <mat-icon>attach_email</mat-icon>
+          Enviar correo
+        </button>
+      }
+
+      <button mat-raised-button class="hybrid-two" (click)="guardarFormulario()" [disabled]="!isFormValid()">
+        <mat-icon>check_circle</mat-icon>
+        Guardar
+      </button>
+
+
+
+    </div>
+  <!-- </mat-card-content>
+</mat-card> -->

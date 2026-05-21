@@ -1,0 +1,56 @@
+ :host {
+  display: flex;
+}
+
+mat-card {
+  width: 100%;
+  padding-bottom: 2px;
+}
+
+
+.form-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0px 10px; /* Espaciado entre elementos */
+}
+
+/* 🔹 Las etiquetas (Reporte SISE, Asegurado, etc.) */
+.field {
+  align-items: center;
+  flex: 1 1 30%; /* Ocupa 1/3 del ancho */
+  min-width: 150px; /* Para evitar que se rompa en pantallas pequeñas */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field p {
+  font-weight: bold;
+  margin: 0 0 0px 0; /* Reduce el margen inferior para acercarlo al span */
+  color: #93207f;
+  font-size: smaller;
+}
+
+span {
+  display: block; /* Asegura que ocupe toda la línea */
+  /* margin-bottom: 8px; Mantiene separación con el siguiente <p> */
+  margin-top: -6px;
+}
+
+/* 🔹 Los valores del formulario */
+.value {
+  flex: 1 1 30%; /* También ocupa 1/3 del ancho */
+  min-width: 150px;
+  color: #000000;
+  margin: 0;
+}
+
+/* 🔹 Hace que "Servicio" ocupe toda la fila */
+.full-width {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  width: 80%;
+  gap: 1rem;
+}
+

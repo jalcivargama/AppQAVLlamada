@@ -1,0 +1,315 @@
+:host {
+  display: block;
+}
+
+/* Contenedor principal de mensajes */
+.messages-section {
+  max-width: 800px;
+  max-height: 570px;
+  margin: 0 auto;
+  background: white;
+  overflow-y: auto;
+}
+
+/* Contenedor individual de cada mensaje */
+.message-container {
+  margin-bottom: 16px;
+  display: flex;
+  width: 100%;
+}
+
+/* Mensajes de otros usuarios (izquierda) */
+.message-container.other-message {
+  justify-content: flex-start;
+}
+
+/* Mensajes propios (derecha) */
+.message-container.own-message {
+  justify-content: flex-end;
+}
+
+/* Card base para todos los mensajes */
+.message-card {
+  max-width: 70%;
+  min-width: 200px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  word-wrap: break-word;
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* Mensajes de otros usuarios */
+.message-card.other-message {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-bottom-left-radius: 4px;
+}
+
+/* Mensajes propios */
+.message-card.own-message {
+  background: linear-gradient(135deg, #1976d2, #1565c0);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+/* Header del mensaje */
+.message-header {
+  margin-bottom: 8px;
+}
+
+.user-name {
+  font-size: 12px;
+  font-weight: 500;
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* Nombre en mensajes de otros */
+.message-card.other-message .user-name {
+  color: #1976d2;
+}
+
+/* Nombre en mensajes propios */
+.message-card.own-message .user-name {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Contenido del mensaje */
+.message-content {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 8px 0;
+}
+
+.message-card.other-message .message-content {
+  color: #333;
+}
+
+.message-card.own-message .message-content {
+  color: white;
+}
+
+/* Footer del mensaje */
+.message-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.message-time {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.7;
+}
+
+.message-time .material-icons {
+  font-size: 12px;
+}
+
+/* Colores de tiempo */
+.message-card.other-message .message-time {
+  color: #666;
+}
+
+.message-card.own-message .message-time {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Estado vacío */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.empty-state .material-icons {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* Animación de aparición */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .message-card {
+    max-width: 85%;
+  }
+
+  .messages-section {
+    margin: 10px;
+    padding: 15px;
+  }
+}
+
+
+/* Hover effects */
+.message-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.message-input-section {
+  margin: 10px auto 0;
+  position: sticky;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message-input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 24px;
+  padding: 8px 12px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.message-input-wrapper:focus-within {
+  border-color: #1976d2;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+
+.message-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  resize: none;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 8px 12px;
+  min-height: 20px;
+  max-height: 120px;
+  overflow-y: auto;
+  color: #333;
+}
+
+.message-input::placeholder {
+  color: #999;
+}
+
+.input-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.send-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #666;
+}
+
+
+.send-btn {
+  background: #1976d2;
+  color: white;
+}
+
+.send-btn:hover {
+  background: #1565c0;
+  transform: scale(1.05);
+}
+
+.send-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.send-btn .material-icons {
+  font-size: 18px;
+}
+
+/* Auto-resize del textarea */
+.message-input {
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+}
+
+.message-input::-webkit-scrollbar {
+  width: 4px;
+}
+
+.message-input::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.message-input::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 2px;
+}
+
+/* Responsive para input */
+@media (max-width: 600px) {
+  .message-input-section {
+    margin: 10px;
+    bottom: 10px;
+    padding: 15px;
+  }
+
+  .input-actions {
+    gap: 2px;
+  }
+
+  .attach-btn,
+  .emoji-btn,
+  .send-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Estados del botón enviar */
+.send-btn.sending {
+  background: #4caf50;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

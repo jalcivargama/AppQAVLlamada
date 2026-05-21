@@ -1,0 +1,96 @@
+<h2 mat-dialog-title>Búsqueda de Póliza por número Serie</h2>
+@if (barraProgresoVin) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+<mat-dialog-content>
+    @if(esBusqueda) {
+        <mat-chip>
+            <mat-icon class="icon-color-prim">public</mat-icon>
+            <span>{{ tituloFiltro }}</span>
+        </mat-chip>
+        <div>
+            <mat-form-field class="width-100">
+                <mat-label>Ambiente</mat-label>
+                <mat-select #ambienteEle name="ambiente" [(ngModel)]="ambiente" (selectionChange)="selectEnvironment($event)" (keyup.enter)="setActions($event, serieElemento, 0)" required cdkFocusInitial>
+                    <mat-option value="SISE MX">SISE MX</mat-option>
+                    <mat-option value="QIC">QIC</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field color="primary" class="width-100">
+                <mat-label>Número de Serie</mat-label>
+                <input matInput #serieEle name="serie" type="text" maxlength="18" [(ngModel)]="serie" (input)="characterLimit($event, 18)" (keyup.enter)="setActions($event, buscarElemento, 6)" autocomplete="off" required>
+            </mat-form-field>
+            @if (!isSerieLengthValid()) {
+          <mat-error>
+            El número de serie debe tener una longitud de 6 o 17 caracteres.
+          </mat-error>
+        }
+        </div>
+    }
+    @else {
+        <mat-chip>
+            <mat-icon class="icon-color-prim">search</mat-icon>
+            <span>VIN Buscado: <b>{{ serie }}</b></span>
+        </mat-chip>
+        <div class="container">
+            <table mat-table [dataSource]="fuenteDatos" class="">
+                <ng-container matColumnDef="poliza">
+                    <th mat-header-cell *matHeaderCellDef> Póliza </th>
+                    <td mat-cell *matCellDef="let row"> {{row.poliza}} </td>
+                </ng-container>
+                <ng-container matColumnDef="inciso">
+                    <th mat-header-cell *matHeaderCellDef> Inciso </th>
+                    <td mat-cell *matCellDef="let row"> {{row.inciso}} </td>
+                </ng-container>
+                <ng-container matColumnDef="serie">
+                    <th mat-header-cell *matHeaderCellDef> Serie </th>
+                    <td mat-cell *matCellDef="let row"> {{row.serie}} </td>
+                </ng-container>
+                <ng-container matColumnDef="marca">
+                    <th mat-header-cell *matHeaderCellDef> Tipo de Vehículo </th>
+                    <td mat-cell *matCellDef="let row"> {{row.marca}} </td>
+                </ng-container>
+                <ng-container matColumnDef="vigencia">
+                    <th mat-header-cell *matHeaderCellDef> Vigencia </th>
+                    <td mat-cell *matCellDef="let row"> {{row.inicioVig || row.inicioVigencia}} a {{row.finVig || row.terminoVigencia}} </td>
+                </ng-container>
+                <!-- <ng-container matColumnDef="insured">
+                    <th mat-header-cell *matHeaderCellDef> Asegurado </th>
+                    <td mat-cell *matCellDef="let row"> {{row.nombreAsegurado}} </td>
+                </ng-container>
+                <ng-container matColumnDef="package">
+                    <th mat-header-cell *matHeaderCellDef> Paquete </th>
+                    <td mat-cell *matCellDef="let row"> {{row.paquete}} </td>
+                </ng-container> -->
+                <tr mat-header-row *matHeaderRowDef="columnasMostradas"></tr>
+                <tr
+                mat-row
+                *matRowDef="let row; columns: columnasMostradas; let i = index"
+                (keydown)="onKeyDown($event, i)"
+                (click)="selectRow(i)"
+                tabindex="0"
+                [class.selected]="filaSeleccionada === row"
+                #rowRef
+                ></tr>
+            </table>
+        </div>
+    }
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-raised-button class="hybrid-two" (click)="cancel()">
+        <mat-icon>cancel</mat-icon>
+        Cancelar
+    </button>
+    @if(esBusqueda) {
+        <button mat-raised-button #buscarEle class="hybrid-two" [disabled]="!isSerieLengthValid()" (click)="search()">
+            <mat-icon>search</mat-icon>
+            Buscar
+        </button>
+    }
+    @else {
+        <button mat-raised-button #seleccionarEle class="hybrid-two" [disabled]="esDisponibleSeleccionar" (click)="select()">
+            <mat-icon>check_circle</mat-icon>
+            Seleccionar
+        </button>
+    }
+</mat-dialog-actions>

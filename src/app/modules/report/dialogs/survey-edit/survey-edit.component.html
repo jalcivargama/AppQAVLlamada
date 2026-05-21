@@ -1,0 +1,81 @@
+<h2 mat-dialog-title>Editar pregunta</h2>
+@if (barraProgresoCuestionario) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+<mat-dialog-content>
+  <mat-stepper [linear]="lineal" #stepper labelPosition="bottom">
+    <mat-step [stepControl]="firstFormGroup" state="phone">
+      <form [formGroup]="firstFormGroup">
+        <ng-template matStepLabel>{{ preguntas?.body[0].idPregunta }}. {{ preguntas?.body[0].textoPregunta }}</ng-template>
+        @if (preguntas?.body[0].tipoPregunta == 'A'){
+          <mat-form-field class="width-100">
+            <mat-label>Escribe una respuesta</mat-label>
+            <input matInput #respuestaEle name="respuesta" formControlName="respuesta" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, finalizarEditarElemento, (preguntas?.body[0].idPregunta == '5' || preguntas?.body[0].idPregunta == '10' || preguntas?.body[0].idPregunta == '16') ? 1 : 3, preguntas?.body[0].idPregunta + '. ' + preguntas?.body[0].textoPregunta, 'input')" [required]="preguntas?.body[0].requerida == 'S' ? true : false" (keypress)="validateNumberLetters($event, preguntas?.body[0].idPregunta)" (paste)="validateNumberLettersPaste($event, preguntas?.body.idPregunta)" autocomplete="off" cdkFocusInitial>
+          </mat-form-field>
+        }
+        @else if (preguntas?.body[0].tipoPregunta == 'C'){
+          <mat-form-field class="width-100">
+            <mat-label>Elija una opción</mat-label>
+            <mat-select #respuestaEle name="respuesta" formControlName="respuesta" (selectionChange)="selectAnswerSelect()" (keyup.enter)="setActions($event, finalizarEditarElemento, 0,  preguntas?.body[0].idPregunta + '. ' + preguntas?.body[0].textoPregunta, 'select')" [required]="preguntas?.body[0].requerida == 'S' ? true : false" cdkFocusInitial>
+              @for (cat of preguntas?.body[0].catRespuestas; track $index) {
+                <mat-option [value]="cat.idCatalogo + '-' + cat.descripcion">{{ cat.descripcion }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          @if (respuestaSeleccionada?.includes('OTRO')) {
+            <mat-form-field class="width-100">
+              <mat-label>Escribe una respuesta</mat-label>
+              <input matInput #otraRespuestaEle name="otraRespuesta" formControlName="otraRespuesta" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, finalizarEditarElemento, (preguntas?.body[0].idPregunta == '5' || preguntas?.body[0].idPregunta == '10' || preguntas?.body[0].idPregunta == '16') ? 1 : 3, preguntas?.body[0].idPregunta + '. ' + preguntas?.body[0].textoPregunta, 'input')" [required]="preguntas?.body[0].requerida == 'S' ? true : false" (keypress)="validateLetters($event)" (paste)="validateLettersPaste($event)" autocomplete="off" cdkFocusInitial>
+            </mat-form-field>
+          }
+        }
+        <!-- @else if (preguntas?.body[0].tipoPregunta == 'S'){
+          <mat-form-field class="width-100">
+            <mat-label>Escriba una búsqueda</mat-label>
+            <input matInput #respuestaEle name="respuesta" type="text" formControlName="respuesta" [matAutocomplete]="respuestaAutocomplete" maxlength="50" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, finalizarEditarElemento, 2, preguntas?.body[0].idPregunta + '. ' + preguntas?.body[0].textoPregunta, 'autocomplete')" (click)="closePanelAutocomplete()" [required]="preguntas?.body[0].requerida == 'S' ? true : false">
+            <mat-autocomplete #respuestaAutocomplete="matAutocomplete" (optionSelected)="selectAnswerAutocomplete()" (closed)="cleanPanelAutocomplete()">
+              @for (cat of preguntas?.body[0].catRespuestas; track $index) {
+                @if(preguntas?.body[0].api.includes("estado")){
+                  <mat-option [value]="cat.claveEstado + ' ' + cat.estado">{{ cat.estado }}</mat-option>
+                }
+                @else {
+                  <mat-option [value]="cat.idMunicipio + ' ' + cat.municipio">{{ cat.municipio }}</mat-option>
+                }
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        } -->
+        @else{
+          <mat-form-field class="width-100">
+            <mat-label>Elija una o varias opciones</mat-label>
+            <mat-select #respuestaEle name="respuesta" formControlName="respuesta" (selectionChange)="selectAnswerSelect()" (keyup.enter)="setActions($event, finalizarEditarElemento, 0,  preguntas?.body[0].idPregunta + '. ' + preguntas?.body[0].textoPregunta, 'select')" [required]="preguntas?.body[0].requerida == 'S' ? true : false" multiple cdkFocusInitial>
+              @for (cat of preguntas?.body[0].catRespuestas; track $index) {
+                <mat-option [value]="cat.idCatalogo + '-' + cat.descripcion">{{ cat.descripcion }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          @if (respuestaSeleccionada?.includes('OTRO')) {
+            <mat-form-field class="width-100">
+              <mat-label>Escribe una respuesta</mat-label>
+              <input matInput #otraRespuestaEle name="otraRespuesta" formControlName="otraRespuesta" (input)="characterLimit($event, 50)" (keyup.enter)="setActions($event, finalizarEditarElemento, (preguntas?.body[0].idPregunta == '5' || preguntas?.body[0].idPregunta == '10' || preguntas?.body[0].idPregunta == '16') ? 1 : 3, preguntas?.body[0].idPregunta + '. ' + preguntas?.body[0].textoPregunta, 'input')" [required]="preguntas?.body[0].requerida == 'S' ? true : false" (keypress)="validateLetters($event)" (paste)="validateLettersPaste($event)" autocomplete="off" cdkFocusInitial>
+            </mat-form-field>
+          }
+        }
+      </form>
+    </mat-step>
+    <ng-template matStepperIcon="phone">
+      <mat-icon>call_end</mat-icon>
+    </ng-template>
+
+  </mat-stepper>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-raised-button #cancelarEle class="hybrid-two" (click)="cancel()">
+    <mat-icon>cancel</mat-icon>
+    Cancelar
+  </button>
+  <button mat-raised-button #finalizarEditarEle class="hybrid-two" [disabled]="!esDisponibleFinalizarEditar && preguntas?.body[0].requerida == 'S'" (click)="finishEdit()" >
+    <mat-icon>check_circle</mat-icon>
+    Guardar cambios
+  </button>
+</mat-dialog-actions>

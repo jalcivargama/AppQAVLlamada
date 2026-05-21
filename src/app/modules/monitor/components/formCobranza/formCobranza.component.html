@@ -1,0 +1,143 @@
+<div class="modal-content">
+
+
+  <div>
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-subtitle>Formulario Cobranza</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+
+
+        <form [formGroup]="cobranzaForm" EnterNavigationDirective autocomplete="off">
+          <div>
+            <div class="radio-group">
+              <mat-label>¿La cobranza procede?</mat-label>
+              <mat-radio-group #field formControlName="cobranzaProcede">
+                <mat-radio-button value="SI">SI</mat-radio-button>
+                <mat-radio-button value="NO">NO</mat-radio-button>
+              </mat-radio-group>
+            </div>
+
+            <div class="radio-group">
+              <mat-label>¿Cuenta con la cobertura?</mat-label>
+              <mat-radio-group #field formControlName="cuentaCobertura">
+                <mat-radio-button value="SI">SI</mat-radio-button>
+                <mat-radio-button value="NO">NO</mat-radio-button>
+              </mat-radio-group>
+            </div>
+
+            <div>
+              <mat-form-field appearance="fill">
+                <mat-label>Persona quien autorizó</mat-label>
+                <input #field matInput formControlName="personaAutorizo" name="input-normal"
+                  (keypress)="validateSpecialsCharacters($event)">
+              </mat-form-field>
+            </div>
+
+            <div>
+              <mat-form-field appearance="fill">
+                <mat-label>Responsable de autorización</mat-label>
+                <mat-select #field formControlName="responsableAutorizacion" tabindex="0"
+                  (selectionChange)="closeMenu($event,'coberturasField')">
+                  <mat-option *ngFor="let responsable of responsables().body" [value]="responsable">
+                    {{ responsable.responsable }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div>
+              <mat-form-field appearance="fill">
+                <mat-label>Coberturas afectadas</mat-label>
+                <input #coberturasField matInput formControlName="coberturasAfectadas"
+                  (keypress)="validateSpecialsCharacters($event)">
+              </mat-form-field>
+            </div>
+            <div>
+              <mat-form-field appearance="fill">
+                <mat-label>Correo Comercial</mat-label>
+                <input #field matInput type="text" formControlName="correoComercial"
+                  (input)="updateEmail('correoComercial')">
+                <span matSuffix>&#64;QUALITAS.COM.MX</span>
+              </mat-form-field>
+            </div>
+            <div>
+              <mat-form-field appearance="fill">
+                <mat-label>Correo Cabina</mat-label>
+                <input #field matInput type="text" formControlName="correoCabina" (input)="updateEmail('correoCabina')">
+                <span matSuffix>&#64;QUALITAS.COM.MX</span>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div style="align-self: self-start;">
+            <div>
+              <mat-form-field appearance="fill">
+                <mat-label>Correo Gerente AVQ</mat-label>
+                <input #field matInput type="text" formControlName="correoGerente"
+                  (input)="updateEmail('correoGerente')">
+                <span matSuffix>&#64;QUALITAS.COM.MX</span>
+              </mat-form-field>
+            </div>
+            <div>
+              <mat-form-field appearance="fill">
+                <mat-label>Motivo de autorización/rechazo</mat-label>
+                <mat-select #field formControlName="motivoAutorizacion" tabindex="0"
+                  (selectionChange)="closeMenu($event,'costoField' )">
+                  <mat-option *ngFor="let motivo of motivos().body" [value]="motivo">
+                    {{ motivo.motivo }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <!-- Costo a NA -->
+            <div>
+              <mat-form-field appearance="fill">
+                <mat-label>Concepto</mat-label>
+                <mat-select #field formControlName="concepto" tabindex="0"
+                  (selectionChange)="closeMenu($event,'motivosField')">
+                  <mat-option *ngFor="let concepto of conceptos().body" [value]="concepto">
+                    {{ concepto.concepto }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="radio-group">
+              <mat-label>¿Costo a NA?</mat-label>
+              <mat-radio-group formControlName="costoNA">
+                <mat-radio-button #costoField value="SI">SI</mat-radio-button>
+                <mat-radio-button #costoField value="NO">NO</mat-radio-button>
+              </mat-radio-group>
+            </div>
+
+
+            <mat-form-field appearance="fill">
+              <mat-label>Motivo de no siniestro</mat-label>
+              <input #motivosField type="text" matInput [formControl]="idControl" [matAutocomplete]="auto"
+                (keypress)="validateSpecialsCharacters($event)">
+              <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onOptionSelected($event)"
+                [displayWith]="displayFn">
+                <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+                  {{ option.idMotivo }} | {{ option.motivo | titlecase }}
+                </mat-option>
+              </mat-autocomplete>
+            </mat-form-field>
+
+            <div>
+              <mat-form-field appearance="fill">
+                <mat-label>Comentarios</mat-label>
+                <input #comentariosField matInput formControlName="comentarios"
+                  (keypress)="validateSpecialsCharacters($event)">
+              </mat-form-field>
+            </div>
+          </div>
+        </form>
+
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
